@@ -181,4 +181,12 @@ return [
         'risk'    => 'low',
         'verify'  => 'table:menu_rule',
     ],
+    '1.0.20' => [
+        'from'    => '1.0.19',
+        'file'    => 'update1.0.19to1.0.20.sql',
+        'title'   => '顶部导航排序可配置',
+        'summary' => '新增问答/文章/话题/专栏/帮助/专题排序配置；首页固定第一不可修改',
+        'risk'    => 'low',
+        'verify'  => 'config:nav_sort_topic=present',
+    ],
 ];

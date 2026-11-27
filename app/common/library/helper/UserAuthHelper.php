@@ -92,9 +92,19 @@ class UserAuthHelper
             'help/index'     => 'nav_help_enable',
             'feature/index'  => 'nav_feature_enable',
         ];
+        // 顶部导航排序由后台配置控制；首页固定 sort=0，始终排第一。
+        $navSortMap = [
+            'question/index' => ['nav_sort_question', 20],
+            'article/index'  => ['nav_sort_article', 30],
+            'topic/index'    => ['nav_sort_topic', 40],
+            'column/index'   => ['nav_sort_column', 50],
+            'help/index'     => ['nav_sort_help', 60],
+            'feature/index'  => ['nav_sort_feature', 70],
+        ];
         foreach ($_menu as $key => $val) {
             $name = strtolower((string) $val['name']);
             if ($menu_type === 'nav' && $name === 'index/index') {
+                $val['sort'] = 0;
                 $menu[$val['id']] = $val;
                 continue;
             }
@@ -114,7 +124,17 @@ class UserAuthHelper
                 unset($_menu[$key]);
                 continue;
             }
+            if ($menu_type === 'nav' && isset($navSortMap[$name])) {
+                [$configName, $defaultSort] = $navSortMap[$name];
+                $val['sort'] = config_int($configName, $defaultSort);
+            }
             $menu[$val['id']] = $val;
+        }
+
+        if ($menu_type === 'nav') {
+            uasort($menu, static function ($a, $b) {
+                return [$a['sort'], $a['id']] <=> [$b['sort'], $b['id']];
+            });
         }
 
         $tree_menu = TreeService::instance()->init($menu);
