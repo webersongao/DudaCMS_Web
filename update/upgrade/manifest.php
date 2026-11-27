@@ -173,4 +173,12 @@ return [
         'risk'    => 'low',
         'verify'  => 'table:config',
     ],
+    '1.0.19' => [
+        'from'    => '1.0.18',
+        'file'    => 'update1.0.18to1.0.19.sql',
+        'title'   => '调整顶部导航顺序',
+        'summary' => '顶部导航“话题”移至“专栏”之前，其余导航相对顺序不变',
+        'risk'    => 'low',
+        'verify'  => 'table:menu_rule',
+    ],
 ];

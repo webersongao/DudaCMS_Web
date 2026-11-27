@@ -542,16 +542,16 @@ CREATE TABLE `dask_menu_rule`  (
 -- ----------------------------
 -- Records of dask_menu_rule
 -- ----------------------------
-INSERT INTO `dask_menu_rule` VALUES (1,0,'index/index','首页',1,1,50,0,'','',1,'nav');
-INSERT INTO `dask_menu_rule` VALUES (2,0,'question/index','问答',1,1,50,0,'','',0,'nav');
-INSERT INTO `dask_menu_rule` VALUES (3,0,'article/index','文章',1,1,50,0,'','',0,'nav');
+INSERT INTO `dask_menu_rule` VALUES (1,0,'index/index','首页',1,1,10,0,'','',1,'nav');
+INSERT INTO `dask_menu_rule` VALUES (2,0,'question/index','问答',1,1,20,0,'','',0,'nav');
+INSERT INTO `dask_menu_rule` VALUES (3,0,'article/index','文章',1,1,30,0,'','',0,'nav');
 INSERT INTO `dask_menu_rule` VALUES (4,0,'column/index','专栏',1,1,50,0,'','',0,'nav');
-INSERT INTO `dask_menu_rule` VALUES (5,0,'people/lists','大咖',1,0,50,0,'','',0,'nav');
-INSERT INTO `dask_menu_rule` VALUES (6,0,'topic/index','话题',1,1,50,0,'','',0,'nav');
+INSERT INTO `dask_menu_rule` VALUES (5,0,'people/lists','大咖',1,0,55,0,'','',0,'nav');
+INSERT INTO `dask_menu_rule` VALUES (6,0,'topic/index','话题',1,1,40,0,'','',0,'nav');
 INSERT INTO `dask_menu_rule` VALUES (7,0,'page/index','关于我们',1,1,50,0,'','url_name=about',0,'footer');
 INSERT INTO `dask_menu_rule` VALUES (8,0,'page/index','社区规范',1,1,50,0,'','url_name=rule',0,'footer');
-INSERT INTO `dask_menu_rule` VALUES (9,0,'help/index','帮助',1,1,50,0,'','',0,'nav');
-INSERT INTO `dask_menu_rule` VALUES (10,0,'feature/index','专题',1,1,50,0,'','',0,'nav');
+INSERT INTO `dask_menu_rule` VALUES (9,0,'help/index','帮助',1,1,60,0,'','',0,'nav');
+INSERT INTO `dask_menu_rule` VALUES (10,0,'feature/index','专题',1,1,70,0,'','',0,'nav');
 
 DROP TABLE IF EXISTS `dask_users`;
 CREATE TABLE `dask_users` (

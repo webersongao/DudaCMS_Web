@@ -71,11 +71,11 @@
                     <li class="nav-item {if $type=='fans'}i-active{/if}">
                         <a class="nav-link {if $type=='fans'}active{/if}" href="{:build_user_url($user['url_token'],$user['user_name'],['type'=>'fans'])}" data-pjax="tabMain">{:L('关注TA的')}</a>
                     </li>
-                    <li class="nav-item {if $type=='topic'}i-active{/if}">
-                        <a class="nav-link {if $type=='topic'}active{/if}" href="{:build_user_url($user['url_token'],$user['user_name'],['type'=>'topic'])}" data-pjax="tabMain">{:L('关注的话题')}</a>
-                    </li>
                     <li class="nav-item {if $type=='column'}i-active{/if}">
                         <a class="nav-link {if $type=='column'}active{/if}" href="{:build_user_url($user['url_token'],$user['user_name'],['type'=>'column'])}" data-pjax="tabMain">{:L('关注的专栏')}</a>
+                    </li>
+                    <li class="nav-item {if $type=='topic'}i-active{/if}">
+                        <a class="nav-link {if $type=='topic'}active{/if}" href="{:build_user_url($user['url_token'],$user['user_name'],['type'=>'topic'])}" data-pjax="tabMain">{:L('关注的话题')}</a>
                     </li>
                     
                 </ul>
