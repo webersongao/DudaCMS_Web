@@ -241,6 +241,7 @@ class HtmlHelper
                 if (in_array($name, ['href', 'src'], true)) {
                     $lower = strtolower($value);
                     $safe = preg_match('#^(https?:|mailto:|tel:|/)#i', $lower) === 1
+                        || preg_match('#^(storage|static|uploads)/#i', $lower) === 1
                         || ($tag === 'img' && $name === 'src' && strpos($lower, 'data:image/') === 0);
                     if (!$safe) {
                         $node->removeAttribute($attr->name);

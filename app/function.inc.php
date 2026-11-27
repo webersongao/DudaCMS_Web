@@ -663,6 +663,32 @@ if (!function_exists('safe_url')) {
     }
 }
 
+if (!function_exists('article_list_cover')) {
+    function article_list_cover($cover, $imgList = [], string $fallback = '/static/common/image/default-cover.svg'): string
+    {
+        $normalize = static function ($url): string {
+            $url = trim((string) $url);
+            if ($url === '' || strpos($url, 'default-cover.svg') !== false) {
+                return '';
+            }
+            $url = htmlspecialchars_decode($url, ENT_QUOTES);
+            if (preg_match('#^(storage|static|uploads)/#i', $url)) {
+                $url = '/' . $url;
+            }
+            return safe_url($url, '');
+        };
+
+        foreach ((array) $imgList as $img) {
+            $url = $normalize($img);
+            if ($url !== '') {
+                return $url;
+            }
+        }
+        $url = $normalize($cover);
+        return $url !== '' ? $url : $fallback;
+    }
+}
+
 if (!function_exists('render_rich_text')) {
     function render_rich_text($html): string
     {

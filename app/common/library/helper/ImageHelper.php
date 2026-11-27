@@ -172,12 +172,20 @@ class ImageHelper
                             $blacklistBool = false;
                         };
                     }
+                    $firstSrc = trim((string)($img1[2][0] ?? ''));
+                    if ($firstSrc === '') {
+                        continue;
+                    }
                     if ($blacklistBool) {
-                        $imgSrcArr[] = $img1[2][0] ?? '';
+                        $imgSrcArr[] = $firstSrc;
                     }
                 } else {
-                    if ($blacklist === false || strpos($img1[2][0], (string)$blacklist) === false) {
-                        $imgSrcArr[] = $img1[2][0] ?? '';
+                    $firstSrc = trim((string)($img1[2][0] ?? ''));
+                    if ($firstSrc === '') {
+                        continue;
+                    }
+                    if ($blacklist === false || strpos($firstSrc, (string)$blacklist) === false) {
+                        $imgSrcArr[] = $firstSrc;
                     }
                 };
             }
@@ -191,7 +199,7 @@ class ImageHelper
                 $imgStr = $img[$num];
                 $pregModel = '/src=(\'|")(.*)(?:\1)/isU';
                 preg_match_all($pregModel, $imgStr, $img1);
-                return $img1[2][0];
+                return trim((string)($img1[2][0] ?? ''));
             } else {
                 return null;
             }

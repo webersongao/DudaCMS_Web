@@ -34,7 +34,7 @@
                                     </div>
                                     <div class="pcon {if ($v['img_list'] || $v.cover) && get_theme_setting('common.list_show_image')=='Y'}row{/if}">
                                         {if ($v['img_list'] || $v.cover) && get_theme_setting('common.list_show_image')=='Y'}
-                                        <div class="col-md-3 dask-list-img"><img src="{$v.cover|default=$v['img_list'][0]}" class="rounded dask-cut-img" alt="{$v['title']}" width="100%"></div>
+                                        <div class="col-md-3 dask-list-img"><img src="{:article_list_cover($v.cover ?? '', $v['img_list'] ?? [])}" onerror="this.onerror=null;this.src='/static/common/image/default-cover.svg'" class="rounded dask-cut-img" alt="{$v['title']}" width="100%"></div>
                                         <div class="ov-3 col-md-9">
                                             <div class="dask-three-line">
                                                 {$v.message|raw}
