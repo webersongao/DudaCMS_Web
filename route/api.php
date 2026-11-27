@@ -8,10 +8,16 @@
 // |   私有组挂 ApiAuth：在路由层统一拦截未登录请求，避免控制器逐个判断遗漏。
 // |   控制器内 requireLogin() 保留作为双保险（无副作用）。
 // | 顺序约定：子资源/具体路由先于单资源，单资源先于列表（与前台 route/app.php 一致）。
+// | 加载方式：框架会自动 include route/ 下全部 PHP，这里只服务 API 独立入口；
+// |   其他入口直接 return，避免 v1 路由被前台/后台重复注册。
 // +----------------------------------------------------------------------
 use think\facade\Route;
 use app\common\middleware\ApiAuth;
 use app\common\middleware\ApiRateLimit;
+
+if (!defined('ENTRANCE') || ENTRANCE !== 'api') {
+    return;
+}
 
 // ============================ 公开路由（可选鉴权） ============================
 Route::group('v1', function () {
@@ -67,3 +73,8 @@ Route::group('v1', function () {
     Route::post('upload/image', 'v1.Upload/image');
     Route::post('upload/file', 'v1.Upload/file');
 })->middleware([ApiAuth::class, ApiRateLimit::class]);
+
+// API 入口下所有未匹配路径统一返回 JSON 404，不走前台模板。
+Route::miss(function () {
+    return \app\api\v1\Response::error(1003, '接口不存在', 404);
+});

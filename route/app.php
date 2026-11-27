@@ -83,12 +83,3 @@ if (defined('ENTRANCE') && ENTRANCE === 'backend') {
         Route::rule($action, 'Index/' . $action);
     }
 }
-
-// API 独立入口：显式静态路由，不再读取数据库规则
-if (defined('ENTRANCE') && ENTRANCE === 'api') {
-    require __DIR__ . '/api.php';
-
-    Route::miss(function () {
-        return \app\api\v1\Response::error(1003, '接口不存在', 404);
-    });
-}
