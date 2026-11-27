@@ -37,7 +37,7 @@
                     <div>
                         <h2 class="dask-one-line px-3"><a href="{:url('column/detail',['id'=>$v['id']])}">{$v.name}</a></h2>
                         <a href="{:url('column/detail',['id'=>$v['id']])}" class="d-block text-center">
-                            <img src="{$v.cover}" alt="{$v.name}" style="width: 50px;height: 50px;border-radius: 50%">
+                            <img src="{:safe_url($v['cover'] ?? '', '/static/common/image/default-cover.svg')}" alt="{$v.name}" style="width: 50px;height: 50px;border-radius: 50%" onerror="this.onerror=null;this.src='/static/common/image/default-cover.svg'">
                         </a>
                     </div>
                     <div class="px-3">
