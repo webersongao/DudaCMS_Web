@@ -1493,6 +1493,25 @@ html[data-theme="auto"][data-dark="1"] #wrapMain .hot-topic-box .hot-list .dask-
   border-color: var(--dask-line) !important;
 }
 
+/* 平板 768-1023px：侧栏已是 2 列 widget 网格，热门用户跨满整行并内部 2 列，
+   避免左列有内容、右侧大片空白。窄屏与桌面侧栏仍保持单列。 */
+@media (min-width: $dask-bp-mobile-start) and (max-width: $dask-bp-narrow) {
+  #wrapMain .dask-right .hot-yh-box {
+    grid-column: 1 / -1 !important;
+    min-width: 0;
+  }
+
+  #wrapMain .hot-yh-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+  }
+
+  #wrapMain .hot-yh-list .dask-hcard { padding-top: 8px; padding-bottom: 8px; }
+  #wrapMain .hot-yh-list .dask-hcard:nth-child(-n+2) { padding-top: 6px; }
+  #wrapMain .hot-yh-list .dask-hcard:nth-last-child(-n+2) { padding-bottom: 6px; border-bottom: 0; }
+}
+
 /* ---------- 剩余布局型 dl/float 收尾 ---------- */
 /* 关注/粉丝列表：头像收敛为 56px 圆形，正文与按钮同一水平带，
    右侧按钮用 gap 控制间距（me-3 被全局 .btn{margin:0} 清掉）。

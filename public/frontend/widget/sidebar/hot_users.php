@@ -1,5 +1,5 @@
 {if !empty($people_list)}
-<div class="r-box mb-2">
+<div class="r-box mb-2 hot-yh-box">
     <div class="r-title">
         <h4>{:L('热门用户')}</h4>
         <a href="{:url('people/lists')}" target="_blank" class="dask-r-title-more" title="{:L('查看更多')}">
