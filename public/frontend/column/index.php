@@ -32,20 +32,22 @@
 <div class="container">
     <div id="tabMain">
         {if !empty($list)}
-        <div class="row">
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
             {volist name="list" id="v"}
-            <div class="z-list col-md-3">
-                <div class="dask-column-card">
-                    <div>
-                        <h2 class="dask-one-line px-3"><a href="{:url('column/detail',['id'=>$v['id']])}">{$v.name}</a></h2>
-                        <a href="{:url('column/detail',['id'=>$v['id']])}" class="d-block text-center">
-                            <img src="{:safe_url($v['cover'] ?? '', '/static/common/image/default-cover.svg')}" alt="{$v.name}" style="width: 50px;height: 50px;border-radius: 50%" onerror="this.onerror=null;this.src='/static/common/image/default-cover.svg'">
-                        </a>
-                    </div>
-                    <div class="px-3">
-                        <h4 class="dask-two-line mb-2 text-muted">{$v.description|raw}</h4>
-                        <span><em>{:L('%s 篇文章',num2string($v.post_count))}</em> |<em>{$v.focus_count|num2string} {:L('关注')}</em></span>
-                        <a href="{:url('column/detail',['id'=>$v['id']])}" class="align-content-center">{:L('进入专栏')}</a>
+            <div class="col z-list">
+                <div class="dask-card dask-card__body dask-column-card">
+                    <a href="{:url('column/detail',['id'=>$v['id']])}" class="dask-column-card__head">
+                        <img src="{:safe_url($v['cover'] ?? '', '/static/common/image/default-cover.svg')}" alt="{$v.name}" class="dask-column-card__avatar" onerror="this.onerror=null;this.src='/static/common/image/default-cover.svg'">
+                        <h2 class="dask-column-card__title">{$v.name}</h2>
+                    </a>
+                    <p class="dask-column-card__desc">{$v.description|raw}</p>
+                    <div class="dask-column-card__foot">
+                        <div class="dask-column-card__stats">
+                            <em>{:L('%s 篇文章',num2string($v.post_count))}</em>
+                            <span class="dask-column-card__stats-sep">|</span>
+                            <em>{$v.focus_count|num2string} {:L('关注')}</em>
+                        </div>
+                        <a href="{:url('column/detail',['id'=>$v['id']])}" class="dask-column-card__link">{:L('进入专栏')}</a>
                     </div>
                 </div>
             </div>
