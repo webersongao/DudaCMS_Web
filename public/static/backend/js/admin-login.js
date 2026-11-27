@@ -9,6 +9,7 @@
   const button = form.querySelector('.login-button');
   const buttonText = form.querySelector('.login-button-text');
   const errorBox = document.getElementById('loginError');
+  const LOGIN_TIMEOUT_MS = 15000;
   let submitting = false;
 
   const setError = (message) => {
@@ -34,6 +35,24 @@
     };
   };
 
+  // 登录接口必须和当前页面同源，避免反向代理生成 http/其他域名地址时被浏览器拦截。
+  const getActionUrl = () => {
+    const action = new URL(form.action || '/admin.php/Index/login.html', window.location.href);
+    if (action.origin !== window.location.origin) {
+      return new URL(action.pathname + action.search, window.location.origin).href;
+    }
+    return action.href;
+  };
+
+  const describeHttpError = (status) => {
+    if (status === 400) return '登录请求格式错误，请刷新页面重试';
+    if (status === 403) return '登录验证失败，请刷新页面重试';
+    if (status === 404) return '登录接口不存在，请检查后台入口配置';
+    if (status === 429) return '尝试次数过多，请稍后再试';
+    if ([500, 502, 503, 504].includes(status)) return '服务器暂时不可用，请稍后重试';
+    return '登录失败，请稍后重试';
+  };
+
   const submitLogin = async () => {
     if (submitting) return;
     setError('');
@@ -46,8 +65,12 @@
     }
 
     setLoading(true);
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    const timeoutId = controller
+      ? window.setTimeout(() => controller.abort(), LOGIN_TIMEOUT_MS)
+      : null;
     try {
-      const response = await fetch(form.action, {
+      const options = {
         method: 'POST',
         credentials: 'same-origin',
         headers: {
@@ -58,15 +81,22 @@
         body: new URLSearchParams({
           username: credentials.username,
           password: credentials.password,
+          __token__: credentials.token,
           token: credentials.token,
         }),
-      });
+      };
+      if (controller) options.signal = controller.signal;
+
+      const response = await fetch(getActionUrl(), options);
+      if (!response.ok) {
+        throw new Error(describeHttpError(response.status));
+      }
 
       let result;
       try {
         result = await response.json();
       } catch (error) {
-        throw new Error(response.ok ? '登录响应格式异常' : `登录失败（HTTP ${response.status}）`);
+        throw new Error('登录响应格式异常，请刷新页面重试');
       }
 
       if (result.code > 0) {
@@ -75,8 +105,15 @@
       }
       setError(result.msg || result.message || '用户名或密码错误');
     } catch (error) {
-      setError(error.message || '网络异常，请稍后重试');
+      if (error && error.name === 'AbortError') {
+        setError('登录请求超时，请稍后重试');
+      } else if (error && (error.name === 'TypeError' || error.message === 'Failed to fetch')) {
+        setError('网络连接失败，请检查网络后重试');
+      } else {
+        setError(error.message || '登录失败，请稍后重试');
+      }
     } finally {
+      if (timeoutId !== null) window.clearTimeout(timeoutId);
       setLoading(false);
     }
   };

@@ -101,7 +101,7 @@
                                     {else/}
                                     <input type="hidden" name="captcha" id="captcha">
                                     <div class="mb-3 bline">
-                                        <input type="text" class="dask-form-control" id="username" name="username" placeholder="{:L('请输入手机号/邮箱/用户名')}" data-dask-validate="required">
+                                        <input type="text" class="dask-form-control" id="username" name="username" placeholder="{if sms_enabled()}{:L('请输入手机号/邮箱/用户名')}{else/}{:L('请输入邮箱/用户名')}{/if}" data-dask-validate="required">
                                     </div>
                                     <div class="mb-3 bline">
                                         <input type="password" class="dask-form-control" id="password" name="password" placeholder="{:L('请输入密码')}" data-dask-validate="required">

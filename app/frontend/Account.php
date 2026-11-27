@@ -26,6 +26,18 @@ class Account extends Frontend
         'welcome_first_login',
     ];
 
+    /**
+     * 短信未启用时，注册统一降级为邮箱流程，页面与接口都不再暴露手机验证码逻辑。
+     */
+    protected function effectiveRegisterType(): string
+    {
+        $type = (string) $this->settings['register_type'];
+        if (($type === 'mobile' || $type === 'all') && !SmsService::isEnabled()) {
+            return 'email';
+        }
+        return $type;
+    }
+
     //用户登录
     public function login()
     {
@@ -46,9 +58,9 @@ class Account extends Frontend
                 $remember = (int) \app\common\library\helper\SiteConfigHelper::account('remember_login_days', 7) * ONE_DAY;
             }
 
-            if(isset($data['code']) || isset($data['mobile']))
+            if (SmsService::isEnabled() && (isset($data['code']) || isset($data['mobile'])))
             {
-                if (($this->settings['register_type']=='mobile' || $this->settings['register_type']=='all') && SmsService::isEnabled() && (!isset($data['code']) || !$data['code']))
+                if (($this->settings['register_type']=='mobile' || $this->settings['register_type']=='all') && (!isset($data['code']) || !$data['code']))
                 {
                     $this->error('请输入手机验证码');
                 }
@@ -84,6 +96,9 @@ class Account extends Frontend
         }
 
         $login_type = $this->request->param('type','email');
+        if ($login_type === 'mobile' && !SmsService::isEnabled()) {
+            $login_type = 'email';
+        }
 
         $this->assign([
             'login_type'=>$login_type,
@@ -102,6 +117,7 @@ class Account extends Frontend
             $this->error('网站关闭注册',url('/'));
         }
 
+        $registerType = $this->effectiveRegisterType();
         $invitation_code = $this->request->param('invitation_code', '', 'trim');
 
         if($this->user_id)
@@ -138,13 +154,13 @@ class Account extends Frontend
             if (!$smsEnabled && !$hasEmail) {
                 $this->error('请填写正确的邮箱地址');
             }
-            if ($this->settings['register_type'] == 'email' && !$hasEmail) {
+            if ($registerType == 'email' && !$hasEmail) {
                 $this->error('请填写正确的邮箱地址');
             }
-            if ($smsEnabled && $this->settings['register_type'] == 'mobile' && !$hasMobile) {
+            if ($smsEnabled && $registerType == 'mobile' && !$hasMobile) {
                 $this->error('请填写正确的手机号');
             }
-            if ($this->settings['register_type'] == 'all' && !$hasEmail && !$hasMobile) {
+            if ($smsEnabled && $registerType == 'all' && !$hasEmail && !$hasMobile) {
                 $this->error('请填写邮箱或手机号（至少一项）');
             }
 
@@ -211,16 +227,50 @@ class Account extends Frontend
             $this->success('注册成功',$return_url);
         }
 
-        $register_type = $this->settings['register_type'];
-        if (($register_type == 'mobile' || $register_type == 'all') && !SmsService::isEnabled()) {
-            $this->error('网站尚未安装或配置短信插件', (string) url('account/register'));
+        $this->assign([
+            'agreement'=>nl2br(get_setting("register_agreement")),
+            'register_type'=>$registerType
+        ]);
+        return $this->fetch();
+    }
+
+    /**
+     * 全站统一登录/注册弹窗内容。
+     *
+     * 只返回弹窗所需的原生表单片段，不加载前台整页布局。
+     */
+    public function auth_dialog()
+    {
+        $registerType = $this->effectiveRegisterType();
+        $smsEnabled = SmsService::isEnabled();
+        $mode = $this->request->param('mode', 'login');
+        $loginType = $this->request->param('login_type', 'email');
+        if ($loginType === 'mobile' && !$smsEnabled) {
+            $loginType = 'email';
+        }
+        $returnUrl = $this->returnUrl;
+        $encodedReturn = (string) $this->request->param('return_url', '');
+        if ($encodedReturn !== '') {
+            $decodedReturn = base64_decode($encodedReturn, true);
+            if ($decodedReturn !== false && str_starts_with($decodedReturn, '/') && !str_starts_with($decodedReturn, '//')) {
+                $returnUrl = $decodedReturn;
+            }
         }
 
         $this->assign([
-            'agreement'=>nl2br(get_setting("register_agreement")),
-            'register_type'=>$register_type
+            'mode' => in_array($mode, ['login', 'register'], true) ? $mode : 'login',
+            'login_type' => $loginType === 'mobile' ? 'mobile' : 'email',
+            'register_type' => $registerType,
+            'register_open' => $registerType !== 'close',
+            'sms_enabled' => $smsEnabled,
+            'captcha_enabled' => ($this->settings['enable_frontend_captcha'] ?? 'N') === 'Y',
+            'remember_enable' => (bool) \app\common\library\helper\SiteConfigHelper::account('remember_login_enable', false),
+            'invite_register_enable' => $this->settings['invite_register_enable'] ?? 'N',
+            'agreement' => nl2br((string) get_setting('register_agreement')),
+            'return_url' => $returnUrl,
         ]);
-        return $this->fetch();
+
+        return $this->fetch('account/auth_dialog');
     }
 
     /*发送验证邮件*/
@@ -296,11 +346,14 @@ class Account extends Frontend
 
         $login_type = $this->request->param('type','email');
         if ($login_type == 'mobile' && !SmsService::isEnabled()) {
-            $this->error('网站尚未开通手机验证码', (string) url('account/find_password'));
+            $login_type = 'email';
         }
 
         if ($this->request->isPost()) {
             $data = $this->request->post();
+            if (!SmsService::isEnabled()) {
+                $data['type'] = 'email';
+            }
             // 邮箱找回
             if ($data['type'] == 'email') {
                 if (!$data['email'] || !MailHelper::isEmail($data['email'])) $this->error('请填写正确的邮箱地址');
@@ -505,6 +558,9 @@ class Account extends Frontend
         {
             $this->redirect('/');
         }
+        if (!SmsService::isEnabled()) {
+            $this->error('该功能未启用', '/');
+        }
 
         $step = $this->request->param('step',0);
         $this->assign('step',$step);
@@ -608,7 +664,7 @@ class Account extends Frontend
         if ($this->request->isPost())
         {
             $postData = $this->request->post();
-            if ($this->user_info['mobile']) {
+            if (SmsService::isEnabled() && $this->user_info['mobile']) {
                 $scene = 'mobile_reset_password';
                 $postData['mobile'] = $this->user_info['mobile'];
             } else {

@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="{$assetBase}common/fonts/fonts.min.css?v={:asset_version('common/fonts/fonts.min.css')}">
     <link rel="stylesheet" href="{$assetBase}vendor/bootstrap/dist/css/bootstrap.min.css?v={:asset_version('vendor/bootstrap/dist/css/bootstrap.min.css')}">
     <!-- P1：验证码仅在登录/注册/找回密码与发布页加载 -->
-    {if ($thisController=='account' && in_array($thisAction,['login','register','find_password'])) || (in_array($thisController,['question','article']) && $thisAction=='publish')}
+    {if $setting.enable_frontend_captcha=='Y' || ($thisController=='account' && in_array($thisAction,['login','register','find_password'])) || (in_array($thisController,['question','article']) && $thisAction=='publish')}
     <link rel="stylesheet" type="text/css" href="{$assetBase}vendor/captcha/css/captcha.css?v={:asset_version('vendor/captcha/css/captcha.css')}" />
     {/if}
     <script src="{$assetBase}common/js/dask-theme-init.js?v={:asset_version('common/js/dask-theme-init.js')}" data-default="{:get_setting('theme_mode','auto')}"></script>
@@ -86,12 +86,13 @@
             });
         });
     </script>
-    {if ($thisController=='account' && in_array($thisAction,['login','register','find_password'])) || (in_array($thisController,['question','article']) && $thisAction=='publish')}
+    {if $setting.enable_frontend_captcha=='Y' || ($thisController=='account' && in_array($thisAction,['login','register','find_password'])) || (in_array($thisController,['question','article']) && $thisAction=='publish')}
     <script type="text/javascript" src="{$assetBase}vendor/captcha/captcha.js?v={:asset_version('vendor/captcha/captcha.js')}"></script>
     {/if}
     <!-- Turbo 替换 body 时保留全局脚本节点，避免重复绑定 document/window 事件 -->
     <script id="g-dask" data-turbo-permanent src="{$assetBase}common/js/dask.js?v={:asset_version('common/js/dask.js')}" type="text/javascript"></script>
     <script id="g-dask-components" data-turbo-permanent src="{$assetBase}common/js/dask-components.js?v={:asset_version('common/js/dask-components.js')}" type="text/javascript"></script>
+    <script id="g-auth-dialog" data-turbo-permanent src="{$static_url}js/auth-dialog.js?v={:asset_version('frontend/js/auth-dialog.js')}" type="text/javascript"></script>
     <script id="g-dask-form" data-turbo-permanent src="{$assetBase}common/js/dask-form.js?v={:asset_version('common/js/dask-form.js')}" type="text/javascript"></script>
     <script id="g-turbo" data-turbo-permanent src="{$assetBase}vendor/turbo/dist/turbo.es2017-umd.js?v={:asset_version('vendor/turbo/dist/turbo.es2017-umd.js')}" type="text/javascript"></script>
     <script id="g-dask-turbo" data-turbo-permanent src="{$assetBase}common/js/dask-turbo.js?v={:asset_version('common/js/dask-turbo.js')}" type="text/javascript"></script>

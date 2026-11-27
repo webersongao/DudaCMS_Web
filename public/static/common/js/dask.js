@@ -538,16 +538,20 @@ var Dask = {
         /**
          * 切换语言
          */
-        /*登录*/
+        /*登录：统一使用原生认证弹窗，失败时回退整页登录。*/
         login: function () {
-            let that = this;
-            let options = $.extend({}, $(that).data() || {});
-            let url = baseUrl + '/account/login/'
-            if (typeof options.url === 'undefined' && $(that).attr("data-url")) {
-                options.url = $(that).attr("data-url");
+            if (window.DaskAuthDialog && typeof window.DaskAuthDialog.open === 'function') {
+                return window.DaskAuthDialog.open({ mode: 'login' });
             }
-            var width = Dask.common.isMobile() ? '90%' : '500px';
-            return Dask.api.open(url, '', { width: width });
+            window.location.href = (window.baseUrl || window.location.origin) + '/account/login.html';
+        },
+
+        /*注册：与登录共用同一个原生认证弹窗。*/
+        register: function () {
+            if (window.DaskAuthDialog && typeof window.DaskAuthDialog.open === 'function') {
+                return window.DaskAuthDialog.open({ mode: 'register' });
+            }
+            window.location.href = (window.baseUrl || window.location.origin) + '/account/register.html';
         },
 
         /*首次登录*/
@@ -1710,7 +1714,7 @@ var Dask = {
                 delete options.error;
 
                 if (options.login && !userId) {
-                    layer.msg('您还未登录,请登录后再操作!');
+                    Dask.User.login();
                     return false;
                 }
 
@@ -1738,7 +1742,7 @@ var Dask = {
                 let url = $(that).data("url") ? $(that).data("url") : $(that).attr('href');
                 let title = $(that).attr("title") || $(that).data("title") || $(that).data('original-title');
                 if (options.login && !userId) {
-                    layer.msg('您还未登录,请登录后再操作!');
+                    Dask.User.login();
                     return false;
                 }
 

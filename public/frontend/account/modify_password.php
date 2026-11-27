@@ -1,7 +1,7 @@
 {extend name="$theme_block" /}
 {block name="main"}
 <form class="p-3" action="" id="verify" style="min-height: 186px">
-    {if $user_info.mobile}
+    {if sms_enabled() && $user_info.mobile}
     <div class="mb-3">
         <input type="text" class="form-control border-0" id="mobile" disabled placeholder="{:L('使用手机')} {:substr_replace($user_info.mobile,'****',3,4)} {:L('验证')}" value="{$user_info.mobile}">
     </div>

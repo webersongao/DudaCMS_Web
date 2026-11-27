@@ -442,3 +442,218 @@ body.dask-account-page #wrapMain,
         height: 72px;
     }
 }
+
+/* 全站统一登录/注册弹窗：单层原生界面，不加载认证整页布局。 */
+.dask-auth-dialog-shell {
+    width: min(420px, calc(100% - 32px));
+    max-height: min(90vh, 720px);
+    padding: 0;
+    border: 0;
+    border-radius: var(--dask-r-lg);
+    background: var(--dask-surface);
+    color: var(--dask-text);
+    box-shadow: 0 24px 64px rgba(15, 23, 42, .24);
+    overflow: hidden;
+}
+
+.dask-auth-dialog-shell::backdrop {
+    background: rgba(15, 23, 42, .58);
+}
+
+.dask-auth-dialog {
+    display: flex;
+    flex-direction: column;
+    max-height: inherit;
+}
+
+.dask-auth-dialog__head {
+    display: flex;
+    align-items: center;
+    gap: var(--dask-gap-3);
+    padding: 14px 20px 0;
+    border-bottom: 1px solid var(--dask-line);
+}
+
+.dask-auth-dialog__tabs,
+.dask-auth-dialog__subtabs {
+    display: flex;
+    align-items: center;
+    gap: var(--dask-gap-4);
+}
+
+.dask-auth-dialog__tab,
+.dask-auth-dialog__subtab {
+    padding: 0 0 10px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--dask-text-3);
+    font: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.dask-auth-dialog__tab.is-active,
+.dask-auth-dialog__subtab.is-active {
+    border-bottom-color: var(--dask-blue);
+    color: var(--dask-blue);
+}
+
+.dask-auth-dialog__close {
+    margin-left: auto;
+    padding: 0 4px 10px;
+    border: 0;
+    background: transparent;
+    color: var(--dask-text-3);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.dask-auth-dialog__close:hover {
+    color: var(--dask-text);
+}
+
+.dask-auth-dialog__body {
+    overflow-y: auto;
+    padding: var(--dask-gap-4) var(--dask-gap-4) var(--dask-gap-2);
+}
+
+.dask-auth-dialog__subtabs {
+    margin-bottom: var(--dask-gap-4);
+    border-bottom: 1px solid var(--dask-line-2);
+}
+
+.dask-auth-dialog__subtab {
+    font-size: 14px;
+    padding-bottom: 8px;
+}
+
+.dask-auth-dialog__field {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.dask-auth-dialog__code-row {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.dask-auth-dialog__code-row input {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.dask-auth-dialog__sms {
+    flex: 0 0 auto;
+    min-width: 106px;
+}
+
+.dask-auth-dialog__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--dask-gap-2);
+    margin-bottom: var(--dask-gap-4);
+    color: var(--dask-text-3);
+    font-size: 13px;
+}
+
+.dask-auth-dialog__row a,
+.dask-auth-dialog__link {
+    color: var(--dask-blue);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.dask-auth-dialog__link {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+}
+
+.dask-auth-dialog__remember {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dask-auth-dialog__submit {
+    min-height: 44px;
+    border-radius: var(--dask-r-md);
+}
+
+.dask-auth-dialog__error {
+    margin: 0 0 12px;
+    padding: 9px 12px;
+    border-radius: var(--dask-r-sm);
+    background: var(--dask-danger-tint);
+    color: var(--dask-danger);
+    font-size: 13px;
+}
+
+.dask-auth-dialog__agreement {
+    margin-bottom: var(--dask-gap-4);
+    color: var(--dask-text-3);
+    font-size: 12px;
+}
+
+.dask-auth-dialog__agreement summary {
+    cursor: pointer;
+}
+
+.dask-auth-dialog__agreement-body {
+    max-height: 120px;
+    overflow-y: auto;
+    margin-top: 8px;
+    padding: 10px;
+    border-radius: var(--dask-r-sm);
+    background: var(--dask-bg);
+    line-height: 1.6;
+}
+
+.dask-auth-dialog__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--dask-gap-2);
+    padding: 12px var(--dask-gap-4) var(--dask-gap-4);
+    border-top: 1px solid var(--dask-line);
+    color: var(--dask-text-3);
+    font-size: 13px;
+}
+
+.dask-auth-dialog__loading,
+.dask-auth-dialog__load-error {
+    margin: 0;
+    padding: 48px var(--dask-gap-4);
+    text-align: center;
+    color: var(--dask-text-3);
+}
+
+.dask-auth-dialog__load-error {
+    color: var(--dask-danger);
+}
+
+.dask-auth-dialog [hidden] {
+    display: none;
+}
+
+@media (max-width: 575px) {
+    .dask-auth-dialog-shell {
+        width: calc(100% - 24px);
+        max-height: 88vh;
+    }
+
+    .dask-auth-dialog__body {
+        padding: var(--dask-gap-3) var(--dask-gap-3) var(--dask-gap-1);
+    }
+
+    .dask-auth-dialog__head,
+    .dask-auth-dialog__foot {
+        padding-left: var(--dask-gap-3);
+        padding-right: var(--dask-gap-3);
+    }
+}

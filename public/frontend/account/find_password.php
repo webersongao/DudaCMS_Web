@@ -134,7 +134,7 @@
                                 </ul>
                                 <div class="block-content tab-content p-3 bg-white" id="tabMain">
                                     <input type="hidden" name="token" value="{:csrf_token()}" />
-                                    {if $login_type=='mobile'}
+                                    {if sms_enabled() && $login_type=='mobile'}
                                     <input type="hidden" name="type" value="mobile" />
                                     <div class="mb-3 bline">
                                         <input type="text" class="dask-form-control" id="mobile" name="mobile" placeholder="{:L('请输入手机号')}">

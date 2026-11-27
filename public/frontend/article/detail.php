@@ -310,7 +310,7 @@
                     {else/}
                     <p class="text-center">{:L('贡献精彩回答，参与评论互动，更多精彩内容等你去发现')}</p>
                     <p class="text-center mt-2">{:L('去')} <a href="javascript:;" data-action="user-login" class="me-1 text-primary">{:L('登录')}</a>!
-                        {:L('还没有账号?')}{:L('去')}<a <a href="javascript:;" data-action="user-login" class="text-primary">{:L('注册')}</a></p>
+                        {:L('还没有账号?')}{:L('去')}<a href="javascript:;" data-action="user-register" class="text-primary">{:L('注册')}</a></p>
                     {/if}
                 </div>
                 <div id="comment-container" class="rounded">

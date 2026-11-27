@@ -178,6 +178,9 @@ class Ajax extends Frontend
      */
     public function sms()
     {
+        if (!SmsService::isEnabled()) {
+            return ['code' => 0, 'msg' => '该功能未启用'];
+        }
         $mobile = $this->request->param('mobile', '', 'intval');
         if (!$mobile) {
             return ['code' => 0, 'msg' => '请输入正确的手机号'];

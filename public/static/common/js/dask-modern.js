@@ -59,6 +59,7 @@
       attr(el, 'type'),
     ),
     'user-login': () => call('Dask.User.login'),
+    'user-register': () => call('Dask.User.register'),
     'user-draft': (el) => call('Dask.User.draft', el, attr(el, 'type'), attr(el, 'id')),
     'column-recommend-save': (el) => call('saveColumnRecommendArticle', attr(el, 'id')),
     'column-recommend-unsave': (el) => call('unSaveColumnRecommendArticle', attr(el, 'id')),
