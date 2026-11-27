@@ -44,7 +44,7 @@
                 {else/}
                 <span></span>
                 {/if}
-                <a href="{:url('account/find_password')}" target="_blank" rel="noopener">{:L('忘记密码')}？</a>
+                <a href="{:url('account/find_password')}" target="_blank" rel="noopener">{:L('忘记密码？')}</a>
             </div>
             <button type="button" class="btn btn-primary w-100 dask-auth-dialog__submit" data-auth-submit>{:L('登录')}</button>
         </form>
@@ -70,7 +70,7 @@
                 {else/}
                 <span></span>
                 {/if}
-                <a href="{:url('account/find_password')}" target="_blank" rel="noopener">{:L('忘记密码')}？</a>
+                <a href="{:url('account/find_password')}" target="_blank" rel="noopener">{:L('忘记密码？')}</a>
             </div>
             <button type="button" class="btn btn-primary w-100 dask-auth-dialog__submit" data-auth-submit>{:L('登录')}</button>
         </form>

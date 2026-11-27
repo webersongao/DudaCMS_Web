@@ -106,8 +106,8 @@ class Frontend extends Base
         $passwordMin = (int) ($accountPolicy['password_min_length'] ?? 8);
         $passwordMax = (int) ($accountPolicy['password_max_length'] ?? 30);
         $this->assign('account_hints', [
-            'username' => "{$usernameMin} - {$usernameMax} 个字符，字母、数字或下划线",
-            'password' => "{$passwordMin} - {$passwordMax} 位，需包含数字和字母",
+            'username' => L('%d - %d 个字符，字母、数字或下划线', [$usernameMin, $usernameMax]),
+            'password' => L('%d - %d 位，需包含数字和字母', [$passwordMin, $passwordMax]),
         ]);
         // 草稿自动保存与多语言改为内置配置；settings 保留兼容键供模板读取。
         $this->settings['auto_save_draft'] = SiteConfigHelper::feature('auto_save_draft', true) ? 'Y' : 'N';

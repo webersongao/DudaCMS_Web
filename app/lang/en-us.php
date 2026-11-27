@@ -1,5 +1,10 @@
 <?php
 return[
+    '登录或注册'=>'Sign in or sign up',
+    '请输入邮箱/用户名'=>'Email or username',
+    '登录后继续当前操作'=>'Sign in to continue',
+    '%d - %d 个字符，字母、数字或下划线'=>'%d - %d characters, letters, numbers or underscores',
+    '%d - %d 位，需包含数字和字母'=>'%d - %d characters, must include numbers and letters',
     '邮箱找回'=>'Email retrieval',
     '手机号找回'=>'Mobile phone number retrieval',
     '没有账号'=>'No account',
@@ -24,6 +29,7 @@ return[
     '用户名'=>'user name',
     '请输入密码'=>'Please input a password',
     '忘记密码'=>'Forgot password',
+    '忘记密码？'=>'Forgot password?',
     '用户名不能为空'=>'User name cannot be empty',
     '密码不能为空'=>'Password cannot be empty',
     '社交账号登录'=>'Social account login',
