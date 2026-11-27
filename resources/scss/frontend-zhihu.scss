@@ -322,7 +322,11 @@ body .btn:disabled, body .btn.disabled { background: var(--dask-line) !important
 }
 .w-top-img .index-search input::placeholder { color: #646464 !important; opacity: 1; }
 .w-top-img .index-search input:focus { border-color: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,.28); }
-.w-top-img .index-search .btn { height: 44px; border-radius: 0 var(--dask-r-pill) var(--dask-r-pill) 0; }
+.w-top-img .index-search .btn {
+  height: 44px;
+  margin-top: var(--dask-gap-4);
+  border-radius: var(--dask-r-pill);
+}
 
 /* ---------- score rules ---------- */
 /* 积分规则：模板用 float-start/float-end 把标题和分数拉到 1170px 两端，

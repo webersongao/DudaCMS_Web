@@ -1,6 +1,6 @@
 {extend name="$theme_block" /}
 {block name="header"}
-<div class="w-top-img" style="background: url('{$static_url}image/zl-timg.png') center center; background-size:auto 100%;">
+<div class="w-top-img dask-column-hero" style="background: url('{$static_url}image/zl-timg.png') center center; background-size:auto 100%;">
     {include file="global/nav"}
     <div class="container index-search">
         <div class="row">
