@@ -125,6 +125,9 @@ class Sidebar extends Widget
      */
     public function hotColumn($uid, string $sort = 'new', int $page = 1, int $per_page = 5)
     {
+        if (get_setting('column_enable') === 'N') {
+            return '';
+        }
         $order = array();
         $where[] = ['verify', '=', 1];
         switch ($sort) {

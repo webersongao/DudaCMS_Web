@@ -88,6 +88,10 @@ class UserAuthHelper
                 unset($_menu[$key]);
                 continue;
             }
+            if (get_setting('column_enable') === 'N' && strtolower((string) $val['name']) === 'column/index') {
+                unset($_menu[$key]);
+                continue;
+            }
             $menu[$val['id']] = $val;
         }
 

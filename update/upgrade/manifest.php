@@ -141,4 +141,12 @@ return [
         'risk'    => 'low',
         'verify'  => 'config:open_content_enable=absent',
     ],
+    '1.0.15' => [
+        'from'    => '1.0.14',
+        'file'    => 'update1.0.14to1.0.15.sql',
+        'title'   => '新增启用专栏开关',
+        'summary' => '新增 column_enable（默认 Y）；关闭后隐藏专栏列表与申请入口，历史专栏详情页保留',
+        'risk'    => 'low',
+        'verify'  => 'config:column_enable=present',
+    ],
 ];

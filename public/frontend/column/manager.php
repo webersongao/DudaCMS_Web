@@ -122,10 +122,12 @@
                                 <dd>{:L('问题')}</dd>
                             </dl>
                         </div>
+                        {if get_setting('column_enable') != 'N'}
                         <div class="d-flex bg-white p-3 border-top dask-btn-pair">
                             <a href="{:url('column/apply')}" class="btn btn-sm btn-primary">{:L('申请专栏')}</a>
                             <a href="{:url('column/my')}" class="btn btn-sm btn-outline-primary">{:L('我的专栏')}</a>
                         </div>
+                        {/if}
                     </div>
                 </div>
                 {:widget('sidebar/hotColumn',['uid'=>$user_id,'sort'=>'hot'])}

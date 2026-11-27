@@ -28,6 +28,7 @@
                     <a data-action="user-inbox" data-name="{$column_info['user_info']['nick_name']}" href="javascript:;" class="px-4 btn btn-outline-primary btn-sm">{:L('私信')}</a>
                 </label>
                 {/if}
+                {if get_setting('column_enable') != 'N'}
                 {if $user_id && $user_id==$column_info.uid}
                 <label>
                     <a href="{:url('article/publish',['column_id'=>$column_info.id])}" target="_blank" class="px-4 btn btn-success btn-sm" >{:L('发布文章')}</a>
@@ -50,6 +51,7 @@
                         </div>
                     </div>
                 </div>
+                {/if}
                 {/if}
             </div>
         </div>
@@ -115,7 +117,7 @@
                                         <label><i class="iconfont">&#xe68a;</i>{:date_friendly($v['create_time'])}</label>
                                     </div>
 
-                                    {if $user_id && !$v['column_id'] && (isNormalAdmin() || isSuperAdmin() || $user_id==$column_info['uid'])}
+                                    {if get_setting('column_enable') != 'N' && $user_id && !$v['column_id'] && (isNormalAdmin() || isSuperAdmin() || $user_id==$column_info['uid'])}
                                     <div class="ms-auto">
                                         <a href="javascript:;" class="btn btn-outline-primary btn-sm px-3" data-action="user-save-column-article" data-article-id="{$v.id}" data-column-id="{$column_info.id}">{:L('收录至专栏')}</a>
                                     </div>

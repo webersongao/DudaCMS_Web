@@ -20,10 +20,12 @@
             <li class="nav-item"><a class="nav-link {if $sort=='new'}active{/if}" data-pjax="tabMain" href="{:url('column/index')}">{:L('最新')}</a></li>
             <li class="nav-item"><a class="nav-link {if $sort=='hot'}active{/if}" data-pjax="tabMain" href="{:url('column/index',['sort'=>'hot'])}">{:L('热门')}</a></li>
             <li class="nav-item"><a class="nav-link {if $sort=='recommend'}active{/if}" data-pjax="tabMain" href="{:url('column/index',['sort'=>'recommend'])}">{:L('推荐')}</a></li>
+            {if get_setting('column_enable') != 'N'}
             <li class="nav-item ms-auto float-end me-2 d-xs-none">
                 <a href="{:url('column/apply')}" class="me-2 btn btn-primary btn-sm px-3">{:L('申请专栏')}</a>
                 <a href="{:url('column/my')}" class=" btn btn-outline-primary btn-sm px-3">{:L('我的专栏')}</a>
             </li>
+            {/if}
         </ul>
     </div>
 </div>

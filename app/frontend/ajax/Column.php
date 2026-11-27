@@ -15,6 +15,14 @@ class Column extends Frontend
         'collect'
     ];
 
+    public function initialize()
+    {
+        parent::initialize();
+        if (get_setting('column_enable') === 'N') {
+            $this->error('专栏功能已关闭', (string) url('index/index'));
+        }
+    }
+
     //向专栏推荐文章
     public function recommend_article()
     {

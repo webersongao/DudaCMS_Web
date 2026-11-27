@@ -34,6 +34,16 @@ class Column extends Frontend
         $this->model = new ColumnModel();
     }
 
+    public function initialize()
+    {
+        parent::initialize();
+        // 关闭专栏后仅保留历史专栏详情页，列表/申请/我的/管理入口统一拦截。
+        $action = strtolower((string) $this->request->action());
+        if (get_setting('column_enable') === 'N' && in_array($action, ['index', 'apply', 'my', 'manager'], true)) {
+            $this->error('专栏功能已关闭', (string) url('index/index'));
+        }
+    }
+
     /**
      * 专栏首页
      * @return mixed

@@ -26,7 +26,7 @@
 {else/}
 <p class="text-center py-3 text-muted">
     <img src="{$assetBase}common/image/empty.svg">
-    <span class="d-block">{if isNormalAdmin() || isSuperAdmin()}{:L('该用户')}{else/}{:L('您')}{/if}{:L('还未创建专栏')},{:L('去')}<a href="{:url('column/apply')}" target="_blank">{:L('申请')}</a> </span>
+    <span class="d-block">{if isNormalAdmin() || isSuperAdmin()}{:L('该用户')}{else/}{:L('您')}{/if}{:L('还未创建专栏')}{if get_setting('column_enable') != 'N'}, {:L('去')}<a href="{:url('column/apply')}" target="_blank">{:L('申请')}</a>{/if} </span>
 </p>
 {/if}
 {/block}

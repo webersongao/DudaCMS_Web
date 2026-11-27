@@ -197,14 +197,14 @@ class Article extends Frontend
             unset($article_info['id']);
         }
 
-        //从专栏进入发起文章
-        $column_id = $this->request->param('column_id', 0);
+        //从专栏进入发起文章；专栏关闭后忽略 column_id，避免继续写入关联。
+        $column_id = get_setting('column_enable') === 'N' ? 0 : $this->request->param('column_id', 0);
         $article_info['column_id'] = $column_id;
         $this->assign(
             [
                 'captcha_enable' => $captcha_enable,
                 'article_info' => $article_info,
-                'column_list' => \app\model\Column::getColumnByUid($this->user_id),
+                'column_list' => get_setting('column_enable') === 'N' ? [] : \app\model\Column::getColumnByUid($this->user_id),
                 'article_category_list' => \app\model\Category::getCategoryListByType('article'),
                 'access_key' => md5($this->user_id . time()),
                 'attach_list' => Attach::getAttach('article_attach', $article_id)

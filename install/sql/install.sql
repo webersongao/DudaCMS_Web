@@ -511,6 +511,7 @@ INSERT INTO `dask_config` VALUES (528,'ffmpeg_path','4','ffmpeg 路径','留空�
 INSERT INTO `dask_config` VALUES (529,'video_compress_crf','4','视频压缩质量','18-40，数值越大压缩率越高','number','28','[]',32,NULL,1,0);
 INSERT INTO `dask_config` VALUES (530,'video_compress_preset','4','视频编码预设','在速度与压缩率之间取舍','radio','veryfast','{\"ultrafast\":\"极速\",\"veryfast\":\"很快\",\"medium\":\"均衡\",\"slow\":\"高压缩\"}',33,NULL,1,0);
 INSERT INTO `dask_config` VALUES (531,'video_compress_max_width','4','视频最大宽度','0 表示不限制；等比缩放并保持偶数尺寸','number','1280','[]',34,NULL,1,0);
+INSERT INTO `dask_config` VALUES (532,'column_enable','9','启用专栏','关闭后前台隐藏专栏列表与申请入口，已有专栏详情页仍可访问','radio','Y','{\"Y\":\"启用\",\"N\":\"关闭\"}',0,NULL,1,0);
 -- ----------------------------
 -- Table structure for dask_menu_rule
 -- ----------------------------
