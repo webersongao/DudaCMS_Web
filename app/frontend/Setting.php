@@ -143,6 +143,15 @@ class Setting extends Frontend
                 }
             }
 
+            // 认证标签：汉字按 2 个单位、字母按 1 个单位，最多 20 个单位（10 汉字或 20 字母）。
+            if (isset($payload['remark_tag']) && $payload['remark_tag'] !== '') {
+                $tag = (string) $payload['remark_tag'];
+                $hanCount = (int) preg_match_all('/[\x{3400}-\x{9fff}]/u', $tag);
+                if (mb_strlen($tag, 'UTF-8') + $hanCount > 20) {
+                    $this->error('认证标签不能超过10个汉字或20个字母');
+                }
+            }
+
             if (!$id) {
                 db('users_verify')->insert(['create_time' => time(), 'type' => $type, 'data' => json_encode($payload, JSON_UNESCAPED_UNICODE), 'status' => 1, 'uid' => intval($this->user_id), 'reason' => '']);
             } else {
