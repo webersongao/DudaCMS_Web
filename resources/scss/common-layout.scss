@@ -2104,6 +2104,9 @@ html[data-theme="auto"][data-dark="1"] .dask-badge-group { background: rgba(49,1
   color: var(--dask-blue) !important;
   border-color: transparent !important;
   border-radius: 0 !important;
+}
+/* pjax tab 的下划线由 ::after 短横线承担，避免与整条 inset 线叠成两条 */
+.nav-tabs-block .nav-link.active {
   box-shadow: inset 0 -2px 0 var(--dask-blue) !important;
 }
 .dask-pjax-tabs .nav-link,
