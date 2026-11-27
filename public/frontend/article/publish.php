@@ -47,7 +47,7 @@
                             <div class="article-cover-box">
                                 <div id="fileList_cover" class="uploader-list"></div>
                                 <div id="filePicker_cover" style="margin: 0 auto">
-                                    <img class="image_preview_info" src="{if $article_info['cover']}{$article_info['cover']}{else}{:asset('common/image/default-cover.svg')}{/if}" id="cover_preview" width="100" height="100" style="cursor:pointer">
+                                    <img class="image_preview_info" src="{if !empty($article_info['cover'])}{$article_info['cover']}{else}{:asset('common/image/default-cover.svg')}{/if}" id="cover_preview" width="100" height="100" style="cursor:pointer">
                                 </div>
                                 <input type="hidden" name="cover" value="{$article_info['cover']|default=''}" class="article-cover">
                             </div>
