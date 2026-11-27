@@ -182,6 +182,9 @@ class Config extends Backend
             }
             $columns[] = array_values($val);
         }
+        if ((int) $group === 1) {
+            self::arrangeNavColumns($columns);
+        }
         // 第三方登录（一级入口 Config::third()）：按平台拆为顶部切换式 tab，避免 19 个配置项平铺堆在一页。
         if ((int) $group === 11) {
             $groups = $this->groupThirdColumns($columns);
@@ -246,6 +249,44 @@ class Config extends Backend
         return $this->formBuilder
             ->addLinkGroup($columns, $links)
             ->fetch();
+    }
+
+    /**
+     * 顶部导航项：把排序输入框放到对应显示开关后面，说明文字只保留一次。
+     */
+    private static function arrangeNavColumns(array &$columns): void
+    {
+        $order = [
+            'nav_question_enable', 'nav_sort_question',
+            'nav_article_enable',  'nav_sort_article',
+            'nav_topic_enable',    'nav_sort_topic',
+            'nav_column_enable',   'nav_sort_column',
+            'nav_help_enable',     'nav_sort_help',
+            'nav_feature_enable',  'nav_sort_feature',
+        ];
+        $tip = '数字越小越靠前；首页固定第一且不参与排序';
+        $map = [];
+        foreach ($columns as $column) {
+            $name = (string) ($column[1] ?? '');
+            if (strpos($name, 'nav_sort_') === 0) {
+                $column[2] = '排序';
+                $column[3] = $tip;
+                $tip = '';
+            }
+            $map[$name] = $column;
+        }
+
+        $result = [];
+        foreach ($order as $name) {
+            if (isset($map[$name])) {
+                $result[] = $map[$name];
+                unset($map[$name]);
+            }
+        }
+        foreach ($map as $column) {
+            $result[] = $column;
+        }
+        $columns = $result;
     }
 
     /**
