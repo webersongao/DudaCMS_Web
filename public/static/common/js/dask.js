@@ -76,7 +76,7 @@ var Dask = {
                         Dask.events.onAjaxSuccess(ret, success);
                     }
                 },
-                error: function (xhr) {
+                error: function (xhr) { if (xhr) xhr.daskErrorHandled = true;
                     if (typeof error === 'function') {
                         error(xhr);
                     } else {
@@ -118,7 +118,7 @@ var Dask = {
                         }
                     }
                 },
-                error: function (xhr) {
+                error: function (xhr) { if (xhr) xhr.daskErrorHandled = true;
                     let ret = { code: xhr.status, msg: xhr.statusText, data: null };
                     Dask.events.onAjaxError(ret, error);
                 }
@@ -151,7 +151,7 @@ var Dask = {
                         success || success(result);
                     }
                 },
-                error: function (xhr) {
+                error: function (xhr) { if (xhr) xhr.daskErrorHandled = true;
                     let ret = { code: xhr.status, msg: xhr.statusText, data: null };
                     Dask.events.onAjaxError(ret, error);
                 }
@@ -182,7 +182,7 @@ var Dask = {
                         success || success(result);
                     }
                 },
-                error: function (error) {
+                error: function (error) { if (error) error.daskErrorHandled = true;
                     if (daskTrim(error.responseText) !== '') {
                         layer.closeAll();
                         Dask.api.error('发生错误, 返回的信息:' + ' ' + error.responseText);
@@ -419,7 +419,7 @@ var Dask = {
                     layerOptions.content = parsed.content;
                     return layer.open(layerOptions);
                 },
-                error: function (xhr) {
+                error: function (xhr) { if (xhr) xhr.daskErrorHandled = true;
                     var msg = daskTrim(xhr.responseText || '');
                     Dask.api.error(msg ? ('加载失败：' + msg.slice(0, 200)) : '加载失败，请稍后重试');
                 }
@@ -809,7 +809,7 @@ var Dask = {
                     }
                     layer.msg(result.msg);
                 },
-                error: function (error) {
+                error: function (error) { if (error) error.daskErrorHandled = true;
                     if (daskTrim(error.responseText) !== '') {
                         layer.msg('发生错误, 返回的信息:' + ' ' + error.responseText);
                     }
@@ -1066,7 +1066,7 @@ var Dask = {
                         Dask.api.error(msg)
                     }
                 },
-                error: function (error) {
+                error: function (error) { if (error) error.daskErrorHandled = true;
                     if (daskTrim(error.responseText) !== '') {
                         layer.closeAll();
                         Dask.api.error('发生错误, 返回的信息:' + ' ' + error.responseText);
@@ -1813,7 +1813,7 @@ var Dask = {
                         //移除禁用
                         $(".ajax-form").removeAttr("disabled");
                     },
-                    error: function (error) {
+                    error: function (error) { if (error) error.daskErrorHandled = true;
                         if (daskTrim(error.responseText) !== '') {
                             layer.closeAll();
                             Dask.api.error('发生错误, 返回的信息:' + ' ' + error.responseText);
@@ -1859,7 +1859,7 @@ var Dask = {
                             success || success(result);
                         }
                     },
-                    error: function (error) {
+                    error: function (error) { if (error) error.daskErrorHandled = true;
                         if (daskTrim(error.responseText) !== '') {
                             layer.closeAll();
                             Dask.api.error('发生错误, 返回的信息:' + ' ' + error.responseText);
@@ -1918,7 +1918,7 @@ var Dask = {
 
                     $(that).addClass('disabled').attr('autocomplete', 'off').prop('disabled', true);
 
-                    $.post(target, query).success(function (data) {
+                    $.post(target, query).done(function (data) {
                         if (data.code === 1) {
                             Dask.api.success(data.msg);
                             setTimeout(function () {
@@ -1937,6 +1937,10 @@ var Dask = {
                                 $(that).removeClass('disabled').prop('disabled', false);
                             }, 1500);
                         }
+                    }).fail(function (xhr) {
+                        xhr.daskErrorHandled = true;
+                        $(that).removeClass('disabled').prop('disabled', false);
+                        Dask.api.error('请求失败，请稍后重试');
                     });
                 }
                 return false;
@@ -2646,3 +2650,16 @@ var Dask = {
 Dask.util = window.DaskUtil || Dask.util;
 Dask.init();
 window.Dask = Dask;
+
+/* 全局 AJAX 失败兜底：任何未被局部处理的请求失败都给出可见提示 */
+$(document).ajaxError(function (event, xhr, settings, thrownError) {
+    if (thrownError === 'abort') return;
+    if (!xhr || xhr.daskErrorHandled || (settings && settings.global === false)) return;
+    var contentType = xhr.getResponseHeader ? (xhr.getResponseHeader('content-type') || '') : '';
+    var isHtml = contentType.indexOf('text/html') >= 0 || /^\s*</.test(xhr.responseText || '');
+    var message = isHtml ? '请求失败，请稍后重试' : (xhr.statusText || '请求失败，请稍后重试');
+    if (xhr.status === 403) message = '登录状态已失效，请重新登录';
+    if (window.layer && typeof layer.msg === 'function') {
+        layer.msg(message, {icon: 2});
+    }
+});

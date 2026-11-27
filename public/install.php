@@ -975,6 +975,10 @@ function getDatabaseConfig($data)
                             layer.alert(msg);
                         }
                     },
+                    error: function(xhr) {
+                        layer.closeAll();
+                        layer.alert('安装请求失败：' + (xhr.status || '网络错误'));
+                    }
                 });
             });
         </script>

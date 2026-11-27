@@ -24,7 +24,7 @@ const DaskAdmin = {
                         DaskAdmin.events.onAjaxSuccess(ret, success);
                     }
                 },
-                error: function (xhr) {
+                error: function (xhr) { if (xhr) xhr.daskErrorHandled = true;
                     if (typeof error === 'function') {
                         error(xhr);
                     } else {
@@ -66,7 +66,7 @@ const DaskAdmin = {
                         }
                     }
                 },
-                error: function (xhr) {
+                error: function (xhr) { if (xhr) xhr.daskErrorHandled = true;
                     let ret = { code: xhr.status, msg: xhr.statusText, data: null };
                     DaskAdmin.events.onAjaxError(ret, error);
                 }
@@ -97,7 +97,7 @@ const DaskAdmin = {
                         success(result);
                     }
                 },
-                error: function (xhr) {
+                error: function (xhr) { if (xhr) xhr.daskErrorHandled = true;
                     var ret = {code: xhr.status, msg: xhr.statusText, data: null};
                     if (typeof error === 'function') {
                         error(ret);
@@ -132,7 +132,7 @@ const DaskAdmin = {
                         success(result);
                     }
                 },
-                error: function (error) {
+                error: function (error) { if (error) error.daskErrorHandled = true;
                     if (daskTrim(error.responseText) !== '') {
                         layer.closeAll();
                         DaskAdmin.api.error('发生错误, 返回的信息:' + ' ' + error.responseText);
@@ -292,7 +292,7 @@ const DaskAdmin = {
                     };
                     return layer.open(layerOptions);
                 },
-                error: function (xhr) {
+                error: function (xhr) { if (xhr) xhr.daskErrorHandled = true;
                     var msg = String(xhr.responseText || '').trim();
                     DaskAdmin.api.error(msg ? ('加载失败：' + msg.slice(0, 200)) : '加载失败，请稍后重试');
                 }
@@ -492,7 +492,7 @@ const DaskAdmin = {
                         DaskAdmin.api.error(msg, result.url)
                     }
                 },
-                error: function (error) {
+                error: function (error) { if (error) error.daskErrorHandled = true;
                     if (daskTrim(error.responseText) !== '') {
                         layer.closeAll();
                         DaskAdmin.api.error('发生错误, 返回的信息:' + ' ' + error.responseText);
@@ -1323,7 +1323,7 @@ const DaskAdmin = {
                         DaskAdmin.events.onAjaxSuccess(ret, success);
                     }
                 },
-                error: function (xhr) {
+                error: function (xhr) { if (xhr) xhr.daskErrorHandled = true;
                     if (typeof error === 'function') {
                         error(xhr);
                     } else {
@@ -1357,7 +1357,7 @@ const DaskAdmin = {
                         }
                     }
                 },
-                error: function (xhr) {
+                error: function (xhr) { if (xhr) xhr.daskErrorHandled = true;
                     let ret = { code: xhr.status, msg: xhr.statusText, data: null };
                     DaskAdmin.events.onAjaxError(ret, error);
                 }
@@ -1378,7 +1378,7 @@ const DaskAdmin = {
                         DaskAdmin.events.onAjaxError(ret, error);
                     }
                 },
-                error: function (xhr) {
+                error: function (xhr) { if (xhr) xhr.daskErrorHandled = true;
                     var ret = { code: xhr.status, msg: xhr.statusText, data: null };
                     DaskAdmin.events.onAjaxError(ret, error);
                 }
@@ -1480,7 +1480,7 @@ const DaskAdmin = {
                             //移除禁用
                             $(".ajax-form").removeAttr("disabled");
                         },
-                        error: function (error) {
+                        error: function (error) { if (error) error.daskErrorHandled = true;
                             if (daskTrim(error.responseText) !== '') {
                                 DaskAdmin.api.error('发生错误, 返回的信息:' + ' ' + error.responseText);
                             }
@@ -1515,7 +1515,7 @@ const DaskAdmin = {
                         //移除禁用
                         $(".ajax-form").removeAttr("disabled");
                     },
-                    error: function (error) {
+                    error: function (error) { if (error) error.daskErrorHandled = true;
                         if (daskTrim(error.responseText) !== '') {
                             DaskAdmin.api.error('发生错误, 返回的信息:' + ' ' + error.responseText);
                         }
@@ -1991,7 +1991,7 @@ $(document).on('click', '.do-queue', function (action) {
                     return $.loadQueue(result.data, true);
                 }
             },
-            error: function (error) {
+            error: function (error) { if (error) error.daskErrorHandled = true;
                 if (daskTrim(error.responseText) !== '') {
                     layer.closeAll();
                     layer.msg('发生错误, 返回的信息:' + ' ' + error.responseText, { time: 500 });
@@ -2072,3 +2072,16 @@ $.loadQueue = function (code, doScript, doAjax) {
         });
     })(code)
 };
+
+/* 全局 AJAX 失败兜底：后台任何未被局部处理的请求失败都给出可见提示 */
+$(document).ajaxError(function (event, xhr, settings, thrownError) {
+    if (thrownError === 'abort') return;
+    if (!xhr || xhr.daskErrorHandled || (settings && settings.global === false)) return;
+    var contentType = xhr.getResponseHeader ? (xhr.getResponseHeader('content-type') || '') : '';
+    var isHtml = contentType.indexOf('text/html') >= 0 || /^\s*</.test(xhr.responseText || '');
+    var message = isHtml ? '请求失败，请稍后重试' : (xhr.statusText || '请求失败，请稍后重试');
+    if (xhr.status === 403) message = '登录状态已失效，请重新登录';
+    if (window.layer && typeof layer.msg === 'function') {
+        layer.msg(message, {icon: 2});
+    }
+});

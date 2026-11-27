@@ -8,8 +8,10 @@
 
 <script type="text/javascript">
     $(document).ready(function () {
-        setInterval(function () {
+        var failCount = 0;
+        var timer = setInterval(function () {
             $.get(baseUrl + '/ThirdAuth/wechat_login?token={$token}', function (response) {
+                failCount = 0;
                 if (response.code == 1)
                 {
                     if (response.returnUrl)
@@ -21,7 +23,13 @@
                         window.location.reload();
                     }
                 }
-            }, 'json');
+            }, 'json').fail(function (xhr) {
+                xhr.daskErrorHandled = true;
+                if (++failCount >= 3) {
+                    clearInterval(timer);
+                    layer.msg('连接失败，请刷新重试', {icon: 2});
+                }
+            });
         }, 1500);
     });
 

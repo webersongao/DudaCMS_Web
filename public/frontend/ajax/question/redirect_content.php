@@ -65,7 +65,7 @@
             },
             error: function (xhr) {
                 let ret = {code: xhr.status, msg: xhr.statusText, data: null};
-                Dask.events.onAjaxError(ret, error);
+                Dask.events.onAjaxError(ret);
             }
         });
     })

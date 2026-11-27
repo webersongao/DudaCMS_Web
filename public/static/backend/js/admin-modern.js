@@ -189,6 +189,7 @@
       .ajaxStop(() => document.body.classList.remove('dask-ajax-loading'))
       .ajaxError((event, xhr, settings) => {
         if (xhr.status === 0 || xhr.statusText === 'abort') return;
+        if (xhr && xhr.daskErrorHandled) return;
         const message = `请求失败（HTTP ${xhr.status}）`;
         if (window.DaskAdmin && window.DaskAdmin.api && typeof window.DaskAdmin.api.error === 'function') {
           window.DaskAdmin.api.error(message);

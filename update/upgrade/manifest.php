@@ -197,4 +197,12 @@ return [
         'risk'    => 'medium',
         'verify'  => 'column:invitation.invitation_code',
     ],
+    '1.0.22' => [
+        'from'    => '1.0.21',
+        'file'    => 'update1.0.21to1.0.22.sql',
+        'title'   => '邀请 IP 字段文本化',
+        'summary' => '邀请表 add_ip / active_ip 改为 varchar(45)，支持完整 IPv4/IPv6 文本，修复生成邀请写入报错',
+        'risk'    => 'low',
+        'verify'  => 'column:invitation.add_ip',
+    ],
 ];

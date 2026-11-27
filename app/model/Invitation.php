@@ -105,7 +105,7 @@ class Invitation extends BaseModel
             'active_status' => 2,
             'active_uid' => $uid,
             'active_time' => time(),
-            'active_ip' => inet_pton(request()->ip())
+            'active_ip' => request()->ip()
         ]);
 
         // 添加积分记录

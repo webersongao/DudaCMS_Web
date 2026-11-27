@@ -126,6 +126,11 @@
                         }
                     }
                     layer.msg(result.msg);
+                },
+                error: function (xhr) {
+                    if (xhr) xhr.daskErrorHandled = true;
+                    $(that).attr('disabled', false);
+                    Dask.api.error('发布失败，请稍后重试');
                 }
             });
         }

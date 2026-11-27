@@ -62,7 +62,7 @@ class Invitation extends Frontend
         $data['active_status'] = 1;
         $data['uid'] = $this->user_id;
         $data['create_time'] = time();
-        $data['add_ip'] = inet_pton($this->request->ip());
+        $data['add_ip'] = $this->request->ip();
         $data['active_expire'] = 3600 * $this->settings['invitation_expire_time'] + time();
         if (InvitationModel::add($data)) {
             // 发送邮件

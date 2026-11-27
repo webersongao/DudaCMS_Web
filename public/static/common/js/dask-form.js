@@ -233,7 +233,15 @@
         var $box = $(el).find('#ajaxHtml');
         function load(u) {
             $box.html('<i class="fa fa-spinner fa-spin fa-fw"></i>');
-            $.ajax({ type: "GET", url: u, success: function (html) { $box.html(html); } });
+            $.ajax({
+                type: "GET",
+                url: u,
+                success: function (html) { $box.html(html); },
+                error: function (xhr) {
+                    if (xhr) xhr.daskErrorHandled = true;
+                    $box.html('加载失败，请稍后重试');
+                }
+            });
         }
         function withParam(v) { return url + (url.indexOf("?") > -1 ? "&" : "?") + trigger + "=" + v; }
         if (trigger) {

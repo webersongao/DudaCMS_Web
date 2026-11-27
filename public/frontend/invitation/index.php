@@ -90,9 +90,15 @@
                         } else {
                             layer.msg(res.msg, {type: 1})
                         }
-                    }, 'json')
+                    }, 'json').fail(function (xhr) {
+                        xhr.daskErrorHandled = true;
+                        layer.msg('生成失败，请稍后重试', {icon: 2})
+                    })
                 }
             });
+        }).fail(function (xhr) {
+            xhr.daskErrorHandled = true;
+            layer.msg('打开邀请弹窗失败，请稍后重试', {icon: 2})
         })
     })
 </script>
