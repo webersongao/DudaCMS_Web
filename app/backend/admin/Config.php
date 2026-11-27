@@ -272,6 +272,12 @@ class Config extends Backend
                 $column[2] = '排序';
                 $column[3] = $tip;
                 $tip = '';
+                // addNumber 参数：name,title,tips,default,min,max,step,extra_attr
+                $column = array_pad(array_values($column), 9, '');
+                $column[5] = '0';
+                $column[6] = '999';
+                $column[7] = '1';
+                $column[8] = 'style="width:72px" maxlength="3"';
             }
             $map[$name] = $column;
         }
