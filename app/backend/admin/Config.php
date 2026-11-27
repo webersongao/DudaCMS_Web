@@ -226,6 +226,63 @@ class Config extends Backend
             }
         }
 
+        if ((int) $group === 1) {
+            $navRowScript = <<<'JS'
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var tip = null;
+    var lastRow = null;
+    ['question', 'article', 'topic', 'column', 'help', 'feature'].forEach(function (key) {
+        var enable = document.getElementById('form_group_nav_' + key + '_enable');
+        var sort = document.getElementById('form_group_nav_sort_' + key);
+        if (!enable || !sort) {
+            return;
+        }
+        var row = document.createElement('div');
+        row.className = 'dask-nav-sort-row';
+        row.style.cssText = 'display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:1rem;';
+        enable.parentNode.insertBefore(row, enable);
+        row.appendChild(enable);
+        row.appendChild(sort);
+        [enable, sort].forEach(function (group) {
+            group.style.marginBottom = '0';
+            group.style.display = 'flex';
+            group.style.alignItems = 'center';
+            group.style.gap = '8px';
+            group.style.flex = '0 0 auto';
+            group.style.width = 'auto';
+            Array.prototype.forEach.call(group.children, function (child) {
+                if (child.tagName === 'LABEL') {
+                    child.style.margin = '0';
+                    child.style.whiteSpace = 'nowrap';
+                } else if (child.tagName === 'DIV') {
+                    child.style.display = 'flex';
+                    child.style.alignItems = 'center';
+                }
+            });
+        });
+        if (!tip) {
+            Array.prototype.forEach.call(sort.children, function (child) {
+                if (child.tagName === 'DIV' && child.style.color) {
+                    tip = child;
+                }
+            });
+            if (tip) {
+                sort.removeChild(tip);
+            }
+        }
+        lastRow = row;
+    });
+    if (tip && lastRow) {
+        tip.style.margin = '1rem 0 0';
+        lastRow.parentNode.insertBefore(tip, lastRow.nextSibling);
+    }
+});
+</script>
+JS;
+            $this->formBuilder->setExtraHtml($navRowScript, 'content_top');
+        }
+
         // 配置项较多的分组按功能拆成页内二级 tab，避免几十项堆在同一页。
         $subGroups = $this->groupColumnsForConfig($columns, (int) $group);
         if ($subGroups !== []) {
@@ -252,7 +309,7 @@ class Config extends Backend
     }
 
     /**
-     * 顶部导航项：把排序输入框放到对应显示开关后面，说明文字只保留一次。
+     * 顶部导航项：把排序输入框放到对应显示开关后面，说明文字统一置于最后一行下方且只保留一次。
      */
     private static function arrangeNavColumns(array &$columns): void
     {
