@@ -22,6 +22,8 @@ class Invitation extends BaseModel
     public static $active_types = ['link' => '链接邀请', 'email' => '邮件邀请'];
     protected $name = 'invitation';
 
+    public const CODE_LENGTH = 8;
+
     // 邀请记录
     public static function records($where = [], $page = 1, $per_page = 10, $pjax = 'tabMain'): array
     {
@@ -41,7 +43,7 @@ class Invitation extends BaseModel
         foreach ($data['data'] as &$val) {
             $val['active_type_label'] = self::$active_types[$val['active_type']];
             $val['active_status_label'] = self::$active_status[$val['active_status']];
-            $val['invitation_link'] = $link . "?invitation_code={$val['invitation_code']}";
+            $val['invitation_link'] = $link . '?invit=' . $val['invitation_code'];
             $val['expire'] = $time >= $val['active_expire'];
         }
         return ['list' => $data['data'], 'page' => $pageVar, 'total' => $data['last_page']];
@@ -68,10 +70,13 @@ class Invitation extends BaseModel
         return $count - self::hadInvitationCount($user['uid']);
     }
 
-    // 生成邀请码
+    // 生成 8 位短邀请码
     public static function generateCode($uid)
     {
-        return md5(uniqid(microtime() . $uid));
+        do {
+            $code = bin2hex(random_bytes(intdiv(self::CODE_LENGTH, 2)));
+        } while (self::where('invitation_code', $code)->find());
+        return $code;
     }
 
     // 新增

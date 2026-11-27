@@ -263,7 +263,7 @@ DROP TABLE IF EXISTS `dask_invitation`;
 CREATE TABLE `dask_invitation` (
       `id` int(10) unsigned NOT NULL AUTO_INCREMENT COMMENT '激活ID',
       `uid` int(11) DEFAULT '0' COMMENT '用户ID',
-      `invitation_code` varchar(32) DEFAULT NULL COMMENT '激活码',
+      `invitation_code` varchar(9) DEFAULT NULL COMMENT '短邀请码',
       `invitation_email` varchar(255) DEFAULT NULL COMMENT '激活email',
       `active_type` varchar(32) NOT NULL DEFAULT 'link' COMMENT '激活方式',
       `create_time` int(10) DEFAULT NULL COMMENT '添加时间',

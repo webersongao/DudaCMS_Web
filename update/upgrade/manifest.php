@@ -189,4 +189,12 @@ return [
         'risk'    => 'low',
         'verify'  => 'config:nav_sort_topic=present',
     ],
+    '1.0.21' => [
+        'from'    => '1.0.20',
+        'file'    => 'update1.0.20to1.0.21.sql',
+        'title'   => '邀请码缩短为 8 位',
+        'summary' => '注册链接改用 invit 短参数；已有 32 位邀请码截断为前 8 位，旧长链失效',
+        'risk'    => 'medium',
+        'verify'  => 'column:invitation.invitation_code',
+    ],
 ];

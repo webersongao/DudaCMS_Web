@@ -118,7 +118,10 @@ class Account extends Frontend
         }
 
         $registerType = $this->effectiveRegisterType();
-        $invitation_code = $this->request->param('invitation_code', '', 'trim');
+        $invitation_code = $this->request->param('invit', '', 'trim');
+        if (!$invitation_code) {
+            $invitation_code = $this->request->param('invitation_code', '', 'trim');
+        }
 
         if($this->user_id)
         {

@@ -40,7 +40,7 @@ class Invitation extends Frontend
         $invitation_code = InvitationModel::generateCode($this->user_id);
         $this->assign('invitation_code', $invitation_code);
         if (InvitationModel::$link_type == $type) {
-            $this->assign('link', (string) url('Account/register', ['invitation_code' => $invitation_code])->domain(true));
+            $this->assign('link', (string) url('Account/register', ['invit' => $invitation_code])->domain(true));
         }
         $this->assign('type', $type);
         return $this->fetch('action');
@@ -68,7 +68,7 @@ class Invitation extends Frontend
             // 发送邮件
             if (InvitationModel::$email_type == $data['active_type']) {
                 $subject = $this->user_info['name'].L('邀请您注册').$this->settings['site_name'].L('用户');
-                $message = L('注册链接将在').$this->settings['invitation_expire_time'].L('小时后过期').'。<a href="'.(string) url('Account/register', ['invitation_code' => $data['invitation_code']], true, true).'">'.L('立即前往注册').'</a>';
+                $message = L('注册链接将在').$this->settings['invitation_expire_time'].L('小时后过期').'。<a href="'.(string) url('Account/register', ['invit' => $data['invitation_code']], true, true).'">'.L('立即前往注册').'</a>';
                 $res = MailHelper::sendEmail($data['invitation_email'], $subject, $message);
                 if ($res['code'] == 0) $this->error(L('邮件发送失败'));
             }
