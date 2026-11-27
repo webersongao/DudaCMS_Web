@@ -185,7 +185,7 @@
                         <div class="dask-nav-container position-relative">
                             <ul class="navbar-nav navbar-new-nav">
                                 {foreach $navMenu as $k=>$v}
-                                {if $k<5}
+                                {if $k<8}
                                     <li class="nav-item {$v.active ? 'cur' : ''} clearfix">
                                     {if $v.child_list}
                                     <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{$v.title}</a>
@@ -200,12 +200,12 @@
                                     </li>
                                     {/if}
                                     {/foreach}
-                                    {if count($navMenu)>5}
+                                    {if count($navMenu)>8}
                                     <li class="nav-item clearfix">
                                         <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{:L('更多')}</a>
                                         <div class="dropdown-menu text-center bh-toggle-position" aria-labelledby="navbarDropdownMenuLink">
                                             {foreach $navMenu as $k=>$v1}
-                                            {if $k>=5}
+                                            {if $k>=8}
                                             <a class="dropdown-item" href="{$v1.url}" data-pjax="pageMain" title="{:L($v1.title)}">{$v1.title}</a>
                                             {/if}
                                             {/foreach}

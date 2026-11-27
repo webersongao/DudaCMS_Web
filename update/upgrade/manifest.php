@@ -149,4 +149,12 @@ return [
         'risk'    => 'low',
         'verify'  => 'config:column_enable=present',
     ],
+    '1.0.16' => [
+        'from'    => '1.0.15',
+        'file'    => 'update1.0.15to1.0.16.sql',
+        'title'   => '顶部导航项可配置',
+        'summary' => '新增问答/文章/话题/专栏/帮助/专题顶部导航开关，首页固定常驻不可关闭',
+        'risk'    => 'low',
+        'verify'  => 'config:nav_column_enable=present',
+    ],
 ];

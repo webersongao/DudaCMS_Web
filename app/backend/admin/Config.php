@@ -260,6 +260,7 @@ class Config extends Backend
                 'SEO 设置' => ['seo_title', 'seo_keywords', 'seo_description'],
                 '联系方式' => ['contact_email'],
                 '页头页脚' => ['header_html', 'footer_html'],
+                '顶部导航' => ['nav_question_enable', 'nav_article_enable', 'nav_topic_enable', 'nav_column_enable', 'nav_help_enable', 'nav_feature_enable'],
             ],
             3 => [
                 'SMTP 设置' => ['email_enable', 'email_host', 'email_port', 'email_secure', 'email_username', 'email_password'],

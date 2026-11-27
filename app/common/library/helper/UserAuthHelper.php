@@ -74,7 +74,7 @@ class UserAuthHelper
         }
 
         $_menu = db('menu_rule')
-            ->where(['status' => 1, 'group' => $menu_type])
+            ->where(['group' => $menu_type])
             ->order(['sort' => 'asc', 'id' => 'asc'])
             ->select()
             ->toArray();
@@ -83,12 +83,34 @@ class UserAuthHelper
         }
         $menu = [];
 
+        // 顶部导航的显示开关；首页固定常驻，不提供开关且不受 status 影响。
+        $navSwitchMap = [
+            'question/index' => 'nav_question_enable',
+            'article/index'  => 'nav_article_enable',
+            'topic/index'    => 'nav_topic_enable',
+            'column/index'   => 'nav_column_enable',
+            'help/index'     => 'nav_help_enable',
+            'feature/index'  => 'nav_feature_enable',
+        ];
         foreach ($_menu as $key => $val) {
+            $name = strtolower((string) $val['name']);
+            if ($menu_type === 'nav' && $name === 'index/index') {
+                $menu[$val['id']] = $val;
+                continue;
+            }
+            if ($val['status'] != 1) {
+                unset($_menu[$key]);
+                continue;
+            }
             if ($val['auth_open'] && !$this->getUserId()) {
                 unset($_menu[$key]);
                 continue;
             }
-            if (get_setting('column_enable') === 'N' && strtolower((string) $val['name']) === 'column/index') {
+            if ($menu_type === 'nav' && isset($navSwitchMap[$name]) && get_setting($navSwitchMap[$name]) === 'N') {
+                unset($_menu[$key]);
+                continue;
+            }
+            if ($name === 'column/index' && get_setting('column_enable') === 'N') {
                 unset($_menu[$key]);
                 continue;
             }
