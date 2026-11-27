@@ -512,12 +512,12 @@ INSERT INTO `dask_config` VALUES (529,'video_compress_crf','4','视频压缩质�
 INSERT INTO `dask_config` VALUES (530,'video_compress_preset','4','视频编码预设','在速度与压缩率之间取舍','radio','veryfast','{\"ultrafast\":\"极速\",\"veryfast\":\"很快\",\"medium\":\"均衡\",\"slow\":\"高压缩\"}',33,NULL,1,0);
 INSERT INTO `dask_config` VALUES (531,'video_compress_max_width','4','视频最大宽度','0 表示不限制；等比缩放并保持偶数尺寸','number','1280','[]',34,NULL,1,0);
 INSERT INTO `dask_config` VALUES (532,'column_enable','9','启用专栏','关闭后前台隐藏专栏列表与申请入口，已有专栏详情页仍可访问','radio','Y','{\"Y\":\"启用\",\"N\":\"关闭\"}',0,NULL,1,0);
-INSERT INTO `dask_config` VALUES (533,'nav_question_enable','1','顶部导航-问答','是否在前台顶部导航显示「问答」，首页固定显示不可关闭','radio','Y','{\"Y\":\"显示\",\"N\":\"隐藏\"}',60,NULL,1,0);
-INSERT INTO `dask_config` VALUES (534,'nav_article_enable','1','顶部导航-文章','是否在前台顶部导航显示「文章」，首页固定显示不可关闭','radio','Y','{\"Y\":\"显示\",\"N\":\"隐藏\"}',61,NULL,1,0);
-INSERT INTO `dask_config` VALUES (535,'nav_topic_enable','1','顶部导航-话题','是否在前台顶部导航显示「话题」，首页固定显示不可关闭','radio','Y','{\"Y\":\"显示\",\"N\":\"隐藏\"}',62,NULL,1,0);
-INSERT INTO `dask_config` VALUES (536,'nav_column_enable','1','顶部导航-专栏','是否在前台顶部导航显示「专栏」；需同时开启「启用专栏」才会显示','radio','Y','{\"Y\":\"显示\",\"N\":\"隐藏\"}',63,NULL,1,0);
-INSERT INTO `dask_config` VALUES (537,'nav_help_enable','1','顶部导航-帮助','是否在前台顶部导航显示「帮助」，首页固定显示不可关闭','radio','Y','{\"Y\":\"显示\",\"N\":\"隐藏\"}',64,NULL,1,0);
-INSERT INTO `dask_config` VALUES (538,'nav_feature_enable','1','顶部导航-专题','是否在前台顶部导航显示「专题」，首页固定显示不可关闭','radio','Y','{\"Y\":\"显示\",\"N\":\"隐藏\"}',65,NULL,1,0);
+INSERT INTO `dask_config` VALUES (533,'nav_question_enable','1','顶部导航-问答','顶部导航是否显示「问答」','radio','Y','{\"Y\":\"显示\",\"N\":\"隐藏\"}',60,NULL,1,0);
+INSERT INTO `dask_config` VALUES (534,'nav_article_enable','1','顶部导航-文章','顶部导航是否显示「文章」','radio','Y','{\"Y\":\"显示\",\"N\":\"隐藏\"}',61,NULL,1,0);
+INSERT INTO `dask_config` VALUES (535,'nav_topic_enable','1','顶部导航-话题','顶部导航是否显示「话题」','radio','Y','{\"Y\":\"显示\",\"N\":\"隐藏\"}',62,NULL,1,0);
+INSERT INTO `dask_config` VALUES (536,'nav_column_enable','1','顶部导航-专栏','顶部导航是否显示「专栏」','radio','Y','{\"Y\":\"显示\",\"N\":\"隐藏\"}',63,NULL,1,0);
+INSERT INTO `dask_config` VALUES (537,'nav_help_enable','1','顶部导航-帮助','顶部导航是否显示「帮助」','radio','Y','{\"Y\":\"显示\",\"N\":\"隐藏\"}',64,NULL,1,0);
+INSERT INTO `dask_config` VALUES (538,'nav_feature_enable','1','顶部导航-专题','顶部导航是否显示「专题」','radio','Y','{\"Y\":\"显示\",\"N\":\"隐藏\"}',65,NULL,1,0);
 -- ----------------------------
 -- Table structure for dask_menu_rule
 -- ----------------------------

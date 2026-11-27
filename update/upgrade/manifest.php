@@ -157,4 +157,12 @@ return [
         'risk'    => 'low',
         'verify'  => 'config:nav_column_enable=present',
     ],
+    '1.0.17' => [
+        'from'    => '1.0.16',
+        'file'    => 'update1.0.16to1.0.17.sql',
+        'title'   => '顶部导航开关文案统一',
+        'summary' => '后台顶部导航说明统一为：顶部导航是否显示「XX」；首页固定常驻逻辑不变',
+        'risk'    => 'low',
+        'verify'  => 'table:config',
+    ],
 ];
