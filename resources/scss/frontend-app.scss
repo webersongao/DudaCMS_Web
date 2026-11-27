@@ -3116,43 +3116,6 @@ em.tag:hover {
     }
 }
 
-.dask-user-name img:hover,
-.dask-username img:hover {
-    -webkit-animation: wheel-rotate 2s linear infinite;
-    -moz-animation: wheel-rotate 2s linear infinite;
-    animation: wheel-rotate 2s linear infinite;
-}
-
-@-webkit-keyframes wheel-rotate {
-    from {
-        -webkit-transform: rotate(0deg);
-    }
-
-    to {
-        -webkit-transform: rotate(360deg);
-    }
-}
-
-@keyframes wheel-rotate {
-    from {
-        transform: rotate(0deg);
-    }
-
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-@-moz-keyframes wheel-rotate {
-    from {
-        -moz-transform: rotate(0deg);
-    }
-
-    to {
-        -moz-transform: rotate(360deg);
-    }
-}
-
 .dask-ui-card-tips {
     display: none;
     position: absolute;
