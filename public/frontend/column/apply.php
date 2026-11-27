@@ -14,9 +14,7 @@
                                 <div class="column-cover-box">
                                     <div id="fileList_cover" class="uploader-list"></div>
                                     <div id="filePicker_cover">
-                                        <a href="/static/common/image/default-cover.svg" target="_blank">
-                                            <img class="image_preview_info rounded" src="{$info.cover|default='/static/common/image/default-cover.svg'}" id="cover_preview" width="100" height="100">
-                                        </a>
+                                        <img class="image_preview_info rounded" src="{$info.cover|default='/static/common/image/default-cover.svg'}" id="cover_preview" width="100" height="100" style="cursor:pointer">
                                     </div>
                                     <input type="hidden" name="cover" value="{$info.cover|default='/static/common/image/default-cover.svg'}" class="article-cover">
                                 </div>
@@ -57,4 +55,9 @@
 		</div>
 	</div>
 </div>
+<script>
+    if (typeof Dask !== 'undefined' && Dask.upload && Dask.upload.webUpload) {
+        Dask.upload.webUpload('filePicker_cover', 'cover_preview', 'cover', 'column');
+    }
+</script>
 {/block}

@@ -110,6 +110,18 @@
           });
         }
       });
+
+      // Dropzone 默认只在点击容器本身或 .dz-message 时打开文件选择；
+      // 预览图、预览链接等子元素会吞掉点击。这里补一层穿透处理。
+      el.addEventListener('click', function (event) {
+        if (!dz.hiddenFileInput || event.target === el) return;
+        if (event.target.closest('button, input, select, textarea')) return;
+        var message = el.querySelector('.dz-message');
+        if (message && global.Dropzone.elementInside(event.target, message)) return;
+        var link = event.target.closest('a');
+        if (link) event.preventDefault();
+        dz.hiddenFileInput.click();
+      });
     });
 
     return api;
