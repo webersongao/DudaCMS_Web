@@ -281,7 +281,7 @@ class Config extends Backend
                 '系统设置' => ['date_friendly_enable', 'record_admin_log', 'api_doc_public'],
             ],
             9 => [
-                '功能开关' => ['attach_enable', 'topic_enable', 'open_content_enable'],
+                '功能开关' => ['attach_enable', 'topic_enable'],
                 '发布与审核' => ['publish_content_verify_time', 'publish_content_verify_num', 'answer_unique', 'auto_question_lock_day', 'auto_set_best_answer_day', 'best_answer_min_count', 'best_agree_min_count'],
                 '展示设置' => ['contents_per_page', 'show_answer_user_ip', 'uninterested_fold', 'answer_sort_type', 'max_topic_select', 'content_popular_value_show'],
             ],

@@ -26,6 +26,7 @@
  *   summary 补充说明，可多条空格拼接
  *   risk    风险等级提示（low / medium / high）
  *   verify  升级后自检项，格式 table:表名 / column:表名.列名 / index:表名.索引名（均不含表前缀）
+ *           / config:配置项名=absent|present / users:no_email=数量
  */
 return [
     '1.0.1' => [
@@ -131,5 +132,13 @@ return [
         'summary' => '无邮箱存量用户填充系统占位邮箱；新注册须邮箱或手机号二选一并验证后才可修改活动',
         'risk'    => 'medium',
         'verify'  => 'users:no_email=0',
+    ],
+    '1.0.14' => [
+        'from'    => '1.0.13',
+        'file'    => 'update1.0.13to1.0.14.sql',
+        'title'   => '默认展开内容内置化',
+        'summary' => '移除“默认展开内容”后台开关；问答正文与回答始终默认展开',
+        'risk'    => 'low',
+        'verify'  => 'config:open_content_enable=absent',
     ],
 ];

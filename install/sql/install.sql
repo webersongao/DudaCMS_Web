@@ -394,7 +394,6 @@ INSERT INTO `dask_config` VALUES (65,'attach_enable','9','发布内容支持附�
 INSERT INTO `dask_config` VALUES (66,'topic_enable','9','发布内容必选话题','发布内容(问题、文章)时是否必选话题','radio','Y','{\"Y\":\"是\",\"N\":\"否\"}',0,NULL,1,0);
 INSERT INTO `dask_config` VALUES (67,'download_local_enable','4','本地化图片','远程图片本地化开关','radio','Y','{\"Y\":\"开启\",\"N\":\"关闭\"}',0,NULL,1,0);
 INSERT INTO `dask_config` VALUES (68,'record_admin_log','7','记录管理员日志','记录管理员后台操作日志','radio','Y','{\"Y\":\"开启\",\"N\":\"关闭\"}',0,NULL,1,0);
-INSERT INTO `dask_config` VALUES (69,'open_content_enable','9','默认展开内容','默认是否显示全部内容','radio','Y','{\"Y\":\"开启\",\"N\":\"关闭\"}',0,NULL,1,0);
 INSERT INTO `dask_config` VALUES (70,'cache_explore_time','8','首页缓存周期','首页数据缓存周期0代表不缓存，单位：分钟','number','0','[]',0,NULL,1,0);
 INSERT INTO `dask_config` VALUES (71,'cache_list_time','8','列表缓存周期','问题/文章列表数据缓存周期0代表不缓存，单位：分钟','number','0','[]',0,NULL,1,0);
 INSERT INTO `dask_config` VALUES (72,'contents_per_page','9','内容显示条数','通用内容列表显示条数','number','20','[]',0,NULL,1,0);

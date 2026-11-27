@@ -747,23 +747,10 @@
 
     $(document).ready(function ()
     {
-        var openEnable="{$setting.open_content_enable}";
-        var answerId = parseInt("{$answer_id ? $answer_id : 0}");
-        var showAll = $('#show-all');
-        if(openEnable==='Y')
+        var showAll = $('#show-all').show().css('height','auto');
+        if(showAll.height() >= 120)
         {
-            $('.dask-question-show').click();
-            $('.dask-answer-show').click();
-            if(showAll.height() >= 120)
-            {
-                $('.dask-question-hide').show();
-            }
-        }else{
-            if(showAll.height() >= 120)
-            {
-                showAll.show().css('height','120px');
-                $('.dask-question-show').show();
-            }
+            $('.dask-question-hide').show();
         }
         $(document).on('click', '.dask-question-show', function (e) {
             $('.dask-question-show').hide();
@@ -776,22 +763,10 @@
             $('.dask-question-show').show();
         });
         $('.dask-answer-item .dask-answer-content').each(function(){
+            $(this).css('height','auto');
             if($(this).height() >= 200)
             {
-                if(openEnable==='Y')
-                {
-                    $(this).css('height','auto');
-                    $(this).parents('.dask-answer-item').find('.dask-answer-hide').show();
-                }else{
-                    if(answerId)
-                    {
-                        $(this).css('height','auto');
-                        $(this).parents('.dask-answer-item').find('.dask-answer-hide').show();
-                    }else{
-                        $(this).css('height','200px');
-                        $(this).parents('.dask-answer-item').find('.dask-answer-show').show();
-                    }
-                }
+                $(this).parents('.dask-answer-item').find('.dask-answer-hide').show();
             }
         });
 

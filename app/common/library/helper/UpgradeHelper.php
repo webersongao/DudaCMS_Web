@@ -561,7 +561,8 @@ class UpgradeHelper
 
     /**
      * 升级后自检：校验清单（或 SQL 头部）声明的 verify 项。
-     * 支持 column:表.列 / table:表 / index:表.索引，用 SHOW 语句规避权限问题。
+     * 支持 table:表 / column:表.列 / index:表.索引 / config:配置名=absent|present /
+     * users:no_email=数量；表结构类用 SHOW 语句规避权限问题。
      */
     private function runVerify(array $pending): array
     {
@@ -590,6 +591,20 @@ class UpgradeHelper
             } elseif ($kind === 'index' && strpos($target, '.') !== false) {
                 [$t, $idx] = explode('.', $target, 2);
                 $ok = $this->indexExists($prefix . trim($t), trim($idx), $cache);
+            } elseif ($kind === 'config' && strpos($target, '=') !== false) {
+                [$name, $expect] = array_pad(explode('=', $target, 2), 2, '');
+                $name = trim($name);
+                $expect = strtolower(trim($expect));
+                if ($name !== '' && in_array($expect, ['absent', 'present'], true)) {
+                    $exists = Db::name('config')->where('name', $name)->count() > 0;
+                    $ok = $expect === 'absent' ? !$exists : $exists;
+                }
+            } elseif ($kind === 'users' && strpos($target, '=') !== false) {
+                [$check, $expected] = array_pad(explode('=', $target, 2), 2, '');
+                if (trim($check) === 'no_email' && is_numeric(trim($expected))) {
+                    $count = Db::name('users')->whereRaw("`email` IS NULL OR `email` = ''")->count();
+                    $ok = $count === (int) trim($expected);
+                }
             }
             $items[] = ['token' => $token, 'ok' => $ok];
             $allOk = $allOk && $ok;
