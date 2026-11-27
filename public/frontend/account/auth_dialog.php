@@ -2,6 +2,9 @@
      data-auth-login-url="{:url('account/login')}"
      data-auth-register-url="{:url('account/register')}">
     <div class="dask-auth-dialog__head">
+        <div class="dask-auth-dialog__brand">
+            <img src="{:asset('brand/logo-bihu-mark.svg', false)}" alt="{:get_setting('site_name')}">
+        </div>
         <div class="dask-auth-dialog__tabs" role="tablist" aria-label="{:L('登录或注册')}">
             <button type="button" class="dask-auth-dialog__tab is-active" data-auth-mode="login" role="tab" aria-selected="true">{:L('登录')}</button>
             {if $register_open}

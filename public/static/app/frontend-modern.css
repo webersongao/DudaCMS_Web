@@ -467,11 +467,21 @@ body.dask-account-page #wrapMain,
 }
 
 .dask-auth-dialog__head {
-    display: flex;
-    align-items: center;
-    gap: var(--dask-gap-3);
+    position: relative;
     padding: 14px 20px 0;
     border-bottom: 1px solid var(--dask-line);
+}
+
+.dask-auth-dialog__brand {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.dask-auth-dialog__brand img {
+    display: block;
+    width: 48px;
+    height: 48px;
 }
 
 .dask-auth-dialog__tabs,
@@ -500,8 +510,10 @@ body.dask-account-page #wrapMain,
 }
 
 .dask-auth-dialog__close {
-    margin-left: auto;
-    padding: 0 4px 10px;
+    position: absolute;
+    top: 14px;
+    right: 20px;
+    padding: 0;
     border: 0;
     background: transparent;
     color: var(--dask-text-3);
@@ -655,5 +667,9 @@ body.dask-account-page #wrapMain,
     .dask-auth-dialog__foot {
         padding-left: var(--dask-gap-3);
         padding-right: var(--dask-gap-3);
+    }
+
+    .dask-auth-dialog__close {
+        right: var(--dask-gap-3);
     }
 }
