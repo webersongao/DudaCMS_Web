@@ -14,9 +14,9 @@
                                 <div class="column-cover-box">
                                     <div id="fileList_cover" class="uploader-list"></div>
                                     <div id="filePicker_cover">
-                                        <img class="image_preview_info rounded" src="{$info.cover|default='/static/common/image/default-cover.svg'}" id="cover_preview" width="100" height="100" style="cursor:pointer">
+                                        <img class="image_preview_info rounded" src="{if $info.cover}{$info.cover}{else}{:asset('common/image/default-cover.svg')}{/if}" id="cover_preview" width="100" height="100" style="cursor:pointer">
                                     </div>
-                                    <input type="hidden" name="cover" value="{$info.cover|default='/static/common/image/default-cover.svg'}" class="article-cover">
+                                    <input type="hidden" name="cover" value="{if $info.cover}{$info.cover}{else}{:asset('common/image/default-cover.svg')}{/if}" class="article-cover">
                                 </div>
 							</div>&nbsp;&nbsp;&nbsp;
 						</div>

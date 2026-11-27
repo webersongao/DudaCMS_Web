@@ -47,9 +47,7 @@
                             <div class="article-cover-box">
                                 <div id="fileList_cover" class="uploader-list"></div>
                                 <div id="filePicker_cover" style="margin: 0 auto">
-                                    <a href="{$article_info['cover']|default='/static/common/image/default-cover.svg'}" target="_blank">
-                                        <img class="image_preview_info" src="{$article_info['cover']|default='/static/common/image/default-cover.svg'}" id="cover_preview" width="100" height="100">
-                                    </a>
+                                    <img class="image_preview_info" src="{if $article_info['cover']}{$article_info['cover']}{else}{:asset('common/image/default-cover.svg')}{/if}" id="cover_preview" width="100" height="100" style="cursor:pointer">
                                 </div>
                                 <input type="hidden" name="cover" value="{$article_info['cover']|default=''}" class="article-cover">
                             </div>
@@ -299,5 +297,10 @@
             publishArticle(that)
             {/if}
             })
+</script>
+<script>
+    if (typeof Dask !== 'undefined' && Dask.upload && Dask.upload.webUpload) {
+        Dask.upload.webUpload('filePicker_cover', 'cover_preview', 'cover', 'article');
+    }
 </script>
 {/block}
