@@ -321,7 +321,7 @@ JS;
             'nav_help_enable',     'nav_sort_help',
             'nav_feature_enable',  'nav_sort_feature',
         ];
-        $tip = '数字越小越靠前；首页固定第一且不参与排序';
+        $tip = '排序：数字越小越靠前';
         $map = [];
         foreach ($columns as $column) {
             $name = (string) ($column[1] ?? '');

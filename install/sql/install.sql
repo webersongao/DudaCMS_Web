@@ -518,12 +518,12 @@ INSERT INTO `dask_config` VALUES (535,'nav_topic_enable','1','顶部导航-话�
 INSERT INTO `dask_config` VALUES (536,'nav_column_enable','1','顶部导航-专栏','','radio','Y','{\"Y\":\"显示\",\"N\":\"隐藏\"}',63,NULL,1,0);
 INSERT INTO `dask_config` VALUES (537,'nav_help_enable','1','顶部导航-帮助','','radio','Y','{\"Y\":\"显示\",\"N\":\"隐藏\"}',64,NULL,1,0);
 INSERT INTO `dask_config` VALUES (538,'nav_feature_enable','1','顶部导航-专题','','radio','Y','{\"Y\":\"显示\",\"N\":\"隐藏\"}',65,NULL,1,0);
-INSERT INTO `dask_config` VALUES (539,'nav_sort_question','1','顶部导航排序-问答','数字越小越靠前；首页固定第一且不参与排序','number','20','[]',66,NULL,1,0);
-INSERT INTO `dask_config` VALUES (540,'nav_sort_article','1','顶部导航排序-文章','数字越小越靠前；首页固定第一且不参与排序','number','30','[]',67,NULL,1,0);
-INSERT INTO `dask_config` VALUES (541,'nav_sort_topic','1','顶部导航排序-话题','数字越小越靠前；首页固定第一且不参与排序','number','40','[]',68,NULL,1,0);
-INSERT INTO `dask_config` VALUES (542,'nav_sort_column','1','顶部导航排序-专栏','数字越小越靠前；首页固定第一且不参与排序','number','50','[]',69,NULL,1,0);
-INSERT INTO `dask_config` VALUES (543,'nav_sort_help','1','顶部导航排序-帮助','数字越小越靠前；首页固定第一且不参与排序','number','60','[]',70,NULL,1,0);
-INSERT INTO `dask_config` VALUES (544,'nav_sort_feature','1','顶部导航排序-专题','数字越小越靠前；首页固定第一且不参与排序','number','70','[]',71,NULL,1,0);
+INSERT INTO `dask_config` VALUES (539,'nav_sort_question','1','顶部导航排序-问答','排序：数字越小越靠前','number','20','[]',66,NULL,1,0);
+INSERT INTO `dask_config` VALUES (540,'nav_sort_article','1','顶部导航排序-文章','排序：数字越小越靠前','number','30','[]',67,NULL,1,0);
+INSERT INTO `dask_config` VALUES (541,'nav_sort_topic','1','顶部导航排序-话题','排序：数字越小越靠前','number','40','[]',68,NULL,1,0);
+INSERT INTO `dask_config` VALUES (542,'nav_sort_column','1','顶部导航排序-专栏','排序：数字越小越靠前','number','50','[]',69,NULL,1,0);
+INSERT INTO `dask_config` VALUES (543,'nav_sort_help','1','顶部导航排序-帮助','排序：数字越小越靠前','number','60','[]',70,NULL,1,0);
+INSERT INTO `dask_config` VALUES (544,'nav_sort_feature','1','顶部导航排序-专题','排序：数字越小越靠前','number','70','[]',71,NULL,1,0);
 -- ----------------------------
 -- Table structure for dask_menu_rule
 -- ----------------------------

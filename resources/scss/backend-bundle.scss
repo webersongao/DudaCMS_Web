@@ -2371,6 +2371,12 @@ body.sidebar-expand-lg.sidebar-collapse .app-sidebar .nav .nav-link.active {
 .breadcrumb { background: #EFF1F5 !important; border-radius: var(--adm-radius-sm); padding: 6px 10px; margin-bottom: 0 !important; }
 .breadcrumb-item, .breadcrumb-item a { color: var(--adm-muted) !important; font-size: 12px; }
 .breadcrumb-item.active, .breadcrumb-item.active a { color: var(--adm-primary) !important; }
+html[data-theme="dark"] .breadcrumb,
+html[data-theme="auto"][data-dark="1"] .breadcrumb { background: var(--adm-surface-2) !important; }
+html[data-theme="dark"] .breadcrumb-item,
+html[data-theme="dark"] .breadcrumb-item a,
+html[data-theme="auto"][data-dark="1"] .breadcrumb-item,
+html[data-theme="auto"][data-dark="1"] .breadcrumb-item a { color: var(--adm-text-2) !important; }
 
 /* tabs, search, cards */
 .nav-tabs, .nav-tabs-alt {
