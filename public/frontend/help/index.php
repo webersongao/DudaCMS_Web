@@ -15,9 +15,9 @@
         </div>
         <div class="col-12 pb-3">
             <form action="{:url('search/index')}" method="get" id="homeSearch">
-                <div class="w-100 px-3 py-1" style="background: #eee;border-radius: 50px">
-                    <i class="iconfont">&#xe610;</i>
-                    <input type="text" autocomplete="off" style="width: 96%;height: 32px;line-height: 32px;" value="{:input('get.q')}"  name="q" placeholder="{:L('在装逼方面遇到了问题？')}" required>
+                <div class="dask-help-search">
+                    <i class="iconfont dask-help-search__icon">&#xe610;</i>
+                    <input type="text" autocomplete="off" class="dask-search-input dask-help-search__input" value="{:input('get.q')}" name="q" placeholder="{:L('在装逼方面遇到了问题？')}" required>
                 </div>
             </form>
         </div>

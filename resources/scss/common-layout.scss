@@ -450,6 +450,47 @@ html[data-dark="1"] .w-top-img .index-search input::placeholder {
   color: var(--dask-blue) !important;
 }
 
+/* /help 首页搜索框：去掉模板硬编码 #eee，容器与输入框统一跟随主题令牌 */
+.dask-help-search {
+  display: flex;
+  align-items: center;
+  gap: var(--dask-gap-3);
+  width: 100%;
+  padding: 6px 8px 6px 16px;
+  border: 1px solid var(--dask-line);
+  border-radius: var(--dask-r-pill);
+  background: var(--dask-bg);
+}
+.dask-help-search__icon {
+  flex: 0 0 auto;
+  color: var(--dask-text-3);
+  font-size: 18px;
+  line-height: 1;
+}
+.dask-help-search__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--dask-line) !important;
+  border-radius: var(--dask-r-pill);
+  background: var(--dask-surface);
+  color: var(--dask-text);
+  font-size: var(--dask-fs-body);
+}
+.dask-help-search__input::placeholder {
+  color: var(--dask-text-3);
+  opacity: 1;
+}
+.dask-help-search__input:focus {
+  outline: none;
+  border-color: var(--dask-blue) !important;
+  box-shadow: var(--dask-focus);
+}
+@include dask-mobile {
+  .dask-help-search { padding-left: 12px; gap: var(--dask-gap-2); }
+}
+
 
 /* ---------- 深浅色浮层/弹窗收口 ----------
    这些组件来自 bootstrap dropdown / layui layer / 模板，位于 #headerMain
