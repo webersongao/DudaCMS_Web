@@ -450,16 +450,20 @@ html[data-dark="1"] .w-top-img .index-search input::placeholder {
   color: var(--dask-blue) !important;
 }
 
-/* /help 首页搜索框：去掉模板硬编码 #eee，容器与输入框统一跟随主题令牌 */
+/* /help 首页搜索框：外层药丸作为唯一边界，内层输入框透明无边框，避免右侧出现双层圆弧 */
 .dask-help-search {
   display: flex;
   align-items: center;
   gap: var(--dask-gap-3);
   width: 100%;
-  padding: 6px 8px 6px 16px;
+  padding: 6px 16px;
   border: 1px solid var(--dask-line);
   border-radius: var(--dask-r-pill);
-  background: var(--dask-bg);
+  background: var(--dask-elevated);
+}
+.dask-help-search:focus-within {
+  border-color: var(--dask-blue);
+  box-shadow: var(--dask-focus);
 }
 .dask-help-search__icon {
   flex: 0 0 auto;
@@ -471,10 +475,11 @@ html[data-dark="1"] .w-top-img .index-search input::placeholder {
   flex: 1 1 auto;
   min-width: 0;
   height: 40px;
-  padding: 0 14px;
-  border: 1px solid var(--dask-line) !important;
-  border-radius: var(--dask-r-pill);
-  background: var(--dask-surface);
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
   color: var(--dask-text);
   font-size: var(--dask-fs-body);
 }
@@ -484,8 +489,6 @@ html[data-dark="1"] .w-top-img .index-search input::placeholder {
 }
 .dask-help-search__input:focus {
   outline: none;
-  border-color: var(--dask-blue) !important;
-  box-shadow: var(--dask-focus);
 }
 @include dask-mobile {
   .dask-help-search { padding-left: 12px; gap: var(--dask-gap-2); }
