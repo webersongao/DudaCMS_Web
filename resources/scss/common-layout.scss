@@ -2585,3 +2585,20 @@ html body .dask-form-search .dask-ui-dropdown .search {
     max-width: calc(100vw - 24px) !important;
   }
 }
+
+/* ---------- 发布页附件表：layui-table 写死白底深灰字，跟随主题 ---------- */
+.dask-attach-upload .layui-table {
+  width: 100%;
+  margin: 10px 0;
+  background: var(--dask-surface);
+  color: var(--dask-text);
+}
+.dask-attach-upload .layui-table th,
+.dask-attach-upload .layui-table td {
+  border-color: var(--dask-line);
+  color: var(--dask-text);
+}
+.dask-attach-upload .layui-table thead th {
+  background: var(--dask-bg);
+  color: var(--dask-text-2);
+}
