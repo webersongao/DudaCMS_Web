@@ -61,6 +61,9 @@
                                 dataType: '',
                                 success: function (res) {
                                     $('#field').html(res)
+                                },
+                                error: function () {
+                                    $('#field').html('<div class="alert alert-warning py-2 mb-0">字段加载失败，请重试</div>');
                                 }
                             });
                         }

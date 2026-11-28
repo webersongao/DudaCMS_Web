@@ -78,9 +78,8 @@
                                                     });
                                                 }).then(function (result) {
                                                     if (result && result.__raw !== undefined) {
-                                                        if (daskTrim(result.__raw) !== '') {
-                                                            Dask.api.error('发生错误, 返回的信息:' + ' ' + result.__raw);
-                                                        }
+                                                        var raw = daskTrim(result.__raw);
+                                                        Dask.api.error(raw !== '' ? ('发生错误, 返回的信息: ' + raw) : '操作失败，请稍后重试');
                                                         return;
                                                     }
                                                     if (result.code > 0) {
@@ -157,9 +156,8 @@
                                                             });
                                                         }).then(function (result) {
                                                             if (result && result.__raw !== undefined) {
-                                                                if (daskTrim(result.__raw) !== '') {
-                                                                    Dask.api.error('发生错误, 返回的信息:' + ' ' + result.__raw);
-                                                                }
+                                                                var raw = daskTrim(result.__raw);
+                                                                Dask.api.error(raw !== '' ? ('发生错误, 返回的信息: ' + raw) : '操作失败，请稍后重试');
                                                                 return;
                                                             }
                                                             if (result.code > 0) {
@@ -205,9 +203,8 @@
                                                         });
                                                     }).then(function (result) {
                                                         if (result && result.__raw !== undefined) {
-                                                            if (daskTrim(result.__raw) !== '') {
-                                                                Dask.api.error('发生错误, 返回的信息:' + ' ' + result.__raw);
-                                                            }
+                                                            var raw = daskTrim(result.__raw);
+                                                            Dask.api.error(raw !== '' ? ('发生错误, 返回的信息: ' + raw) : '操作失败，请稍后重试');
                                                             return;
                                                         }
                                                         if (result.code) {

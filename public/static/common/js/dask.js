@@ -186,6 +186,8 @@ var Dask = {
                     if (daskTrim(error.responseText) !== '') {
                         layer.closeAll();
                         Dask.api.error('发生错误, 返回的信息:' + ' ' + error.responseText);
+                    } else {
+                        Dask.api.error('请求失败，请稍后重试');
                     }
                 }
             });
@@ -812,6 +814,8 @@ var Dask = {
                 error: function (error) { if (error) error.daskErrorHandled = true;
                     if (daskTrim(error.responseText) !== '') {
                         layer.msg('发生错误, 返回的信息:' + ' ' + error.responseText);
+                    } else {
+                        layer.msg('操作失败，请稍后重试');
                     }
                 },
                 complete: function () {
@@ -1070,6 +1074,8 @@ var Dask = {
                     if (daskTrim(error.responseText) !== '') {
                         layer.closeAll();
                         Dask.api.error('发生错误, 返回的信息:' + ' ' + error.responseText);
+                    } else {
+                        Dask.api.error('保存失败，请稍后重试');
                     }
                 }
             });
@@ -1817,6 +1823,8 @@ var Dask = {
                         if (daskTrim(error.responseText) !== '') {
                             layer.closeAll();
                             Dask.api.error('发生错误, 返回的信息:' + ' ' + error.responseText);
+                        } else {
+                            Dask.api.error('请求失败，请稍后重试');
                         }
                     }
                 });
@@ -1836,35 +1844,30 @@ var Dask = {
                     dataType: 'json',
                     type: 'post',
                     data: form.serialize(),
-                                        success: function (result) {
-                        if (typeof success !== 'function') {
-                            let msg = result.msg ? result.msg : '操作成功';
-                            if (result.code > 0) {
-                                Dask.api.success(msg, result.url)
+                        success: function (result) {
+                            if (typeof success !== 'function') {
+                                let ok = result && result.code > 0;
+                                let msg = (result && result.msg) ? result.msg : (ok ? '操作成功' : '操作失败');
+                                $(that).attr('disabled', false);
+                                if (ok) {
+                                    Dask.api.success(msg, result.url)
+                                } else {
+                                    Dask.api.error(msg, result && result.url)
+                                }
                             } else {
                                 $(that).attr('disabled', false);
-                                if (msg) {
-                                    layer.msg(msg, {}, function () {
-                                        if (typeof url !== 'undefined' && url) {
-                                            window.location.href = url;
-                                        }
-                                    })
-                                } else {
-                                    if (typeof url !== 'undefined' && url) {
-                                        window.location.href = url;
-                                    }
-                                }
+                                success || success(result);
                             }
-                        } else {
-                            success || success(result);
+                        },
+                        error: function (error) { if (error) error.daskErrorHandled = true;
+                            $(that).attr('disabled', false);
+                            if (daskTrim(error.responseText) !== '') {
+                                layer.closeAll();
+                                Dask.api.error('发生错误, 返回的信息:' + ' ' + error.responseText);
+                            } else {
+                                Dask.api.error('请求失败，请稍后重试');
+                            }
                         }
-                    },
-                    error: function (error) { if (error) error.daskErrorHandled = true;
-                        if (daskTrim(error.responseText) !== '') {
-                            layer.closeAll();
-                            Dask.api.error('发生错误, 返回的信息:' + ' ' + error.responseText);
-                        }
-                    }
                 });
             });
 
@@ -2493,6 +2496,20 @@ var Dask = {
                 json[field.name] = field.value;
             });
             return json;
+        },
+        // 自动保存草稿的轻量状态提示，避免定时保存成功/失败完全静默
+        setDraftSaveStatus: function (message, isError) {
+            var $status = $('#draft-save-status');
+            if (!$status.length) {
+                $status = $('<span id="draft-save-status" class="ms-2 small align-middle"></span>');
+                var $anchor = $('.dask-save-draft, .dask-answer-submit, .dask-question-form, .dask-article-publish').first();
+                if ($anchor.length) {
+                    $anchor.before($status);
+                } else {
+                    $('#ajaxForm, #question_form').first().prepend($status);
+                }
+            }
+            $status.toggleClass('text-danger', !!isError).toggleClass('text-muted', !isError).text(message || '');
         },
         // 跳转页（统一走 Dask.util.navigate：Turbo 优先，回退普通跳转）
         jump: function (url) {

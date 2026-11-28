@@ -136,6 +136,8 @@ const DaskAdmin = {
                     if (daskTrim(error.responseText) !== '') {
                         layer.closeAll();
                         DaskAdmin.api.error('发生错误, 返回的信息:' + ' ' + error.responseText);
+                    } else {
+                        DaskAdmin.api.error('请求失败，请稍后重试');
                     }
                 }
             });
@@ -332,7 +334,7 @@ const DaskAdmin = {
         onAjaxError: function (ret, onAjaxError) {
             let data = typeof ret.data !== 'undefined' ? ret.data : null;
             let url = typeof ret.url !== 'undefined' ? ret.url : null;
-            let msg = typeof ret.msg !== 'undefined' && ret.msg ? ret.msg : '操作完成';
+            let msg = typeof ret.msg !== 'undefined' && ret.msg ? ret.msg : '操作失败';
             if (typeof onAjaxError === 'function') {
                 var result = onAjaxError.call(this, data, ret);
                 if (result === false) {
@@ -496,6 +498,8 @@ const DaskAdmin = {
                     if (daskTrim(error.responseText) !== '') {
                         layer.closeAll();
                         DaskAdmin.api.error('发生错误, 返回的信息:' + ' ' + error.responseText);
+                    } else {
+                        DaskAdmin.api.error('请求失败，请稍后重试');
                     }
                 },
                 complete: function () {
@@ -1483,6 +1487,8 @@ const DaskAdmin = {
                         error: function (error) { if (error) error.daskErrorHandled = true;
                             if (daskTrim(error.responseText) !== '') {
                                 DaskAdmin.api.error('发生错误, 返回的信息:' + ' ' + error.responseText);
+                            } else {
+                                DaskAdmin.api.error('请求失败，请稍后重试');
                             }
                         }
                     });
@@ -1990,11 +1996,14 @@ $(document).on('click', '.do-queue', function (action) {
                 if (result.code > 0) {
                     return $.loadQueue(result.data, true);
                 }
+                DaskAdmin.api.error(result && result.msg ? result.msg : '操作失败，请稍后重试');
             },
             error: function (error) { if (error) error.daskErrorHandled = true;
                 if (daskTrim(error.responseText) !== '') {
                     layer.closeAll();
                     layer.msg('发生错误, 返回的信息:' + ' ' + error.responseText, { time: 500 });
+                } else {
+                    DaskAdmin.api.error('请求失败，请稍后重试');
                 }
             }
         });

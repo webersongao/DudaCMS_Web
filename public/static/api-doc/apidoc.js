@@ -83,15 +83,24 @@
                     button.textContent = '已复制';
                     setTimeout(function () { button.textContent = '复制'; }, 1600);
                 };
+                var failed = function () {
+                    button.textContent = '复制失败';
+                    setTimeout(function () { button.textContent = '复制'; }, 1600);
+                    if (window.DaskFrontend && typeof window.DaskFrontend.toast === 'function') {
+                        window.DaskFrontend.toast('复制失败，请手动复制', 'error');
+                    }
+                };
                 if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(text).then(done).catch(function () {});
+                    navigator.clipboard.writeText(text).then(done).catch(failed);
                 } else {
                     var range = document.createRange();
                     range.selectNodeContents(code || pre);
                     var sel = window.getSelection();
                     sel.removeAllRanges();
                     sel.addRange(range);
-                    try { document.execCommand('copy'); done(); } catch (e) {}
+                    var copied = false;
+                    try { copied = document.execCommand('copy'); } catch (e) { copied = false; }
+                    if (copied) { done(); } else { failed(); }
                     sel.removeAllRanges();
                 }
             });

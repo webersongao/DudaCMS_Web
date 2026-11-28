@@ -17,6 +17,11 @@
     }
     if (typeof fn !== 'function') {
       console.warn('[admin-modern] handler missing:', path);
+      if (window.layer && typeof window.layer.msg === 'function') {
+        window.layer.msg('操作暂不可用，请刷新页面重试', { icon: 2 });
+      } else if (window.DaskAdmin && window.DaskAdmin.api && typeof window.DaskAdmin.api.error === 'function') {
+        window.DaskAdmin.api.error('操作暂不可用，请刷新页面重试');
+      }
       return false;
     }
     fn.apply(window, args);

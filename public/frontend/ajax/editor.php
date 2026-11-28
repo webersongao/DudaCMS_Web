@@ -52,12 +52,21 @@
                         },
                         success: function (result)
                         {
-
+                            if (window.Dask && Dask.common && typeof Dask.common.setDraftSaveStatus === 'function') {
+                                var d = new Date();
+                                var time = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+                                Dask.common.setDraftSaveStatus('草稿已保存 ' + time, false);
+                            }
                         },
                         error:  function (error) {
+                            if (error) error.daskErrorHandled = true;
+                            if (window.Dask && Dask.common && typeof Dask.common.setDraftSaveStatus === 'function') {
+                                Dask.common.setDraftSaveStatus('草稿保存失败，请重试', true);
+                            }
                             if (daskTrim(error.responseText) !== '') {
-                                layer.closeAll();
                                 Dask.api.error('发生错误, 返回的信息:' + ' ' + error.responseText);
+                            } else {
+                                Dask.api.error('草稿保存失败，请稍后重试');
                             }
                         }
                     });
