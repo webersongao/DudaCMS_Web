@@ -210,17 +210,19 @@ var Dask = {
         },
 
         error: function (message, url) {
+            var hasUrl = typeof url !== 'undefined' && url;
+            if (!message && !hasUrl) message = '操作失败';
             if (message) {
                 var index = layer.alert(message, {
                     yes: function () {
                         layer.close(index);
-                        if (typeof url !== 'undefined' && url) {
+                        if (hasUrl) {
                             window.location.href = url;
                         }
                     }
                 })
             } else {
-                if (typeof url !== 'undefined' && url) {
+                if (hasUrl) {
                     window.location.href = url;
                 }
             }
@@ -2609,8 +2611,9 @@ var Dask = {
 
             input.value = text;
             input.select()
-            document.execCommand("copy")
-            layer.msg('复制成功', { type: 1 })
+            var copied = false;
+            try { copied = document.execCommand("copy"); } catch (e) { copied = false; }
+            layer.msg(copied ? '复制成功' : '复制失败，请手动复制', { icon: copied ? 1 : 2 })
         },
 
         //设置cookie

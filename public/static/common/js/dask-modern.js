@@ -19,6 +19,11 @@
     const fn = path.split('.').reduce((acc, key) => (acc ? acc[key] : undefined), window);
     if (typeof fn !== 'function') {
       console.warn('[dask-modern] handler missing:', path);
+      if (window.layer && typeof window.layer.msg === 'function') {
+        window.layer.msg('操作暂不可用，请刷新页面重试', { icon: 2 });
+      } else if (window.DaskFrontend && typeof window.DaskFrontend.toast === 'function') {
+        window.DaskFrontend.toast('操作暂不可用，请刷新页面重试', 'error');
+      }
       return false;
     }
     fn.apply(window, args);
@@ -66,8 +71,13 @@
     'form-submit': (el) => {
       const selector = attr(el, 'form');
       const hasJq = !!window.jQuery;
-      const form = hasJq ? window.jQuery(selector) : document.querySelector(selector);
-      if (!form || (hasJq && !form.length)) return false;
+      let form;
+      try { form = hasJq ? window.jQuery(selector) : document.querySelector(selector); }
+      catch (error) { form = null; }
+      if (!form || (hasJq && !form.length)) {
+        if (window.layer && typeof window.layer.msg === 'function') window.layer.msg('表单配置错误，请刷新页面重试', { icon: 2 });
+        return false;
+      }
       // 空搜索词直接提交会落到空结果页，先在前端拦一道并给可感知提示
       const input = hasJq ? form.find('input[name="q"]').first() : form.querySelector('input[name="q"]');
       if (input) {

@@ -160,17 +160,19 @@ const DaskAdmin = {
         },
 
         error: function (message, url) {
+            var hasUrl = typeof url !== 'undefined' && url;
+            if (!message && !hasUrl) message = '操作失败';
             if (message) {
                 var index = layer.alert(message, {
                     yes: function () {
                         layer.close(index);
-                        if (typeof url !== 'undefined' && url) {
+                        if (hasUrl) {
                             window.location.href = url;
                         }
                     }
                 })
             } else {
-                if (typeof url !== 'undefined' && url) {
+                if (hasUrl) {
                     window.location.href = url;
                 }
             }

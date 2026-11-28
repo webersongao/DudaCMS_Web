@@ -330,6 +330,7 @@ $(document).on('click', '.dask-attach-delete', function () {
     Dask.api.post(baseUrl + '/upload/remove_attach', { id: attachId, access_key: attachKey }, function (res) {
         if (res.code > 0) {
             that.parents('tr').detach();
+            layer.msg(res.msg || '附件删除成功');
         } else {
             layer.msg('附件删除失败');
         }
