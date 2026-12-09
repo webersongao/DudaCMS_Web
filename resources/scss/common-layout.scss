@@ -900,7 +900,7 @@ body .actions a.dask-ajax-against {
   border-radius: var(--dask-r-sm) !important;
 }
 /* 无 .btn 类的赞同/点赞/反对/关注链接：浏览器默认 padding 为 0，
-   浅蓝背景会贴住文字；改为上下左右留白均衡的胶囊按钮，避免纵向挤压。 */
+   浅蓝背景会贴住文字；改为上下左右留白均衡的圆角矩形按钮，避免纵向挤压。 */
 #wrapMain a.dask-ajax-agree:not(.btn),
 #wrapMain a.dask-ajax-against:not(.btn),
 #wrapMain a.gz:not(.btn),
@@ -913,10 +913,16 @@ body .actions a.dask-ajax-against {
   min-height: 28px !important;
   padding: 4px 10px !important;
   line-height: 1.2 !important;
-  border-radius: var(--dask-r-pill) !important;
+  border-radius: var(--dask-r-sm) !important;
   font-size: 13px !important;
   font-weight: 500 !important;
   white-space: nowrap !important;
+}
+/* 文章左侧悬浮操作栏的点赞按钮外层已有白底卡片，链接本身不再需要背景色 */
+#wrapMain .dask-grid > .actions.d-xs-none > label > a.dask-ajax-agree,
+#wrapMain .dask-grid > .actions.d-xs-none > label > a.dask-ajax-agree:hover {
+  background-color: transparent !important;
+  border-color: transparent !important;
 }
 body a[data-action="user-focus"].btn-primary:hover,
 body a[data-action="user-agree"].btn-primary:hover,
