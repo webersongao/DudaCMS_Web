@@ -57,8 +57,8 @@
         </div>
 
         <footer class="dask-onboarding__footer">
-            <a class="dask-onboarding__skip" href="#" role="button" data-action="layer-close-all">{:L('跳过')}</a>
-            <button class="btn btn-primary dask-onboarding__submit dask-ajax-form" type="button">{:L('完成')}</button>
+            <a class="dask-onboarding__skip" href="#" role="button" data-dask-onboarding-skip>{:L('跳过')}</a>
+            <button class="btn btn-primary dask-onboarding__submit" type="button" data-dask-onboarding-submit>{:L('完成')}</button>
         </footer>
     </form>
 </div>
@@ -66,6 +66,7 @@
     (function () {
         var scope = document.querySelector('[data-dask-onboarding-form]');
         if (!scope) { return; }
+
         var textarea = scope.querySelector('textarea[name="signature"]');
         var counter = scope.querySelector('[data-dask-onboarding-count]');
         if (textarea && counter) {
@@ -73,9 +74,57 @@
             textarea.addEventListener('input', sync);
             sync();
         }
+
         if (typeof Dask !== 'undefined' && Dask.upload && Dask.upload.webUpload) {
             Dask.upload.webUpload('filePicker_cover', 'cover_preview', 'avatar', 'avatar');
+        }
+
+        var inModal = {if $_ajax_open}true{else}false{/if} || !!scope.closest('dialog.dask-dialog, .dask-dialog, .layui-layer');
+        var home = (window.baseUrl || window.location.origin || '') + '/';
+        var closeModal = function () {
+            if (window.layer) layer.closeAll('page');
+        };
+        var finish = function (msg) {
+            layer.msg(msg || '{:L('资料更新成功')}', { icon: 1 }, function () {
+                if (inModal) {
+                    closeModal();
+                    window.location.reload();
+                } else {
+                    window.location.href = home;
+                }
+            });
+        };
+
+        var skip = scope.querySelector('[data-dask-onboarding-skip]');
+        if (skip) {
+            skip.addEventListener('click', function (e) {
+                e.preventDefault();
+                if (inModal) {
+                    closeModal();
+                } else {
+                    window.location.href = home;
+                }
+            });
+        }
+
+        var submit = scope.querySelector('[data-dask-onboarding-submit]');
+        if (submit && typeof Dask !== 'undefined' && Dask.api && typeof Dask.api.post === 'function') {
+            submit.addEventListener('click', function (e) {
+                e.preventDefault();
+                if (submit.disabled) return;
+                submit.disabled = true;
+                Dask.api.post(scope.getAttribute('action'), $(scope).serialize(), function (res) {
+                    submit.disabled = false;
+                    finish(res && res.msg);
+                }, function (ret) {
+                    submit.disabled = false;
+                    var msg = (ret && ret.msg) ? ret.msg : '{:L('保存失败，请稍后重试')}';
+                    Dask.api.error(msg);
+                    return false;
+                });
+            });
         }
     })();
 </script>
 {/block}
+{block name="footer"}{/block}

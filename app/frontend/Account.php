@@ -707,8 +707,8 @@ class Account extends Frontend
             $postData['birthday'] = db_input_timestamp($postData['birthday'] ?? '', 0);
             $postData['is_first_login'] = 0;
             Users::updateProfileFields($this->user_id, $postData);
-            // 头像等资料可能在本弹窗内修改，成功后刷新当前页，保证导航与主页头像一致。
-            $this->success('资料更新成功', $this->request->url(true));
+            // 不再回跳欢迎页自身；由前端按弹窗/独立页场景分别刷新当前页或回首页。
+            $this->success('资料更新成功');
         }
         return $this->fetch();
     }

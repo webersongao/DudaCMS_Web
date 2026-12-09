@@ -393,7 +393,7 @@
     </script>
     {/if}
 
-    {if $user_id && $user_info['is_first_login']}
+    {if $user_id && $user_info['is_first_login'] && $thisAction != 'welcome_first_login'}
     <script>
         window.daskFirstLoginTitle = "{:L('完善个人资料')}";
         Dask.User.firstLogin();
