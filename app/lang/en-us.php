@@ -9,6 +9,7 @@ return[
     '手机号找回'=>'Mobile phone number retrieval',
     '没有账号'=>'No account',
     '去注册'=>'To register',
+    '请登录'=>'Please sign in',
     '请输入手机号'=>'Please enter your mobile number',
     '请输入新密码'=>'Please enter a new password',
     '请再次确认密码'=>'Please confirm the password again',

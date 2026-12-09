@@ -3,6 +3,7 @@
   'use strict';
 
   const DIALOG_CLASS = 'dask-auth-dialog-shell';
+  const PENDING_ACTION_KEY = 'dask.authDialog.pendingAction';
   let dialog = null;
   let loading = false;
   let busy = false;
@@ -67,6 +68,10 @@
         switchMode('register');
         return;
       }
+      if (event.target.closest('[data-auth-switch-login]')) {
+        switchMode('login');
+        return;
+      }
       const submitButton = event.target.closest('[data-auth-submit]');
       if (submitButton) {
         submit(submitButton.closest('form'));
@@ -110,6 +115,10 @@
     const loginTypes = root.querySelector('[data-auth-login-types]');
     if (loginTypes) loginTypes.hidden = currentMode !== 'login';
 
+    root.querySelectorAll('[data-auth-foot-mode]').forEach((button) => {
+      button.hidden = button.getAttribute('data-auth-foot-mode') !== currentMode;
+    });
+
     root.querySelectorAll('[data-auth-login-type]').forEach((button) => {
       const active = button.getAttribute('data-auth-login-type') === currentLoginType;
       button.classList.toggle('is-active', active);
@@ -152,12 +161,16 @@
     focusFirstField();
   };
 
-  const close = () => {
+  const close = (keepPendingAction) => {
     if (!dialog) return;
     loadToken += 1;
     if (dialog.open && typeof dialog.close === 'function') dialog.close();
     else dialog.removeAttribute('open');
     showError('');
+    // 用户主动关闭时撤销待续操作；登录成功后由调用方保留，刷新页面后再重放。
+    if (!keepPendingAction && window.sessionStorage) {
+      try { window.sessionStorage.removeItem(PENDING_ACTION_KEY); } catch (error) { /* 隐私模式下忽略 */ }
+    }
   };
 
   const toast = (message) => {
@@ -242,7 +255,7 @@
     }
     if (result && result.code > 0) {
       const message = result.msg || (currentMode === 'register' ? '注册成功' : '登录成功');
-      close();
+      close(true);
       toast(message);
       if (typeof pendingOptions.onSuccess === 'function') pendingOptions.onSuccess(result);
       const target = result.url;
@@ -333,7 +346,17 @@
       }
       const target = rootOf();
       if (!target) return;
-      target.innerHTML = html;
+      // 返回的片段自带 data-auth-root，直接注入会形成嵌套 root，
+      // 导致 dataset 上的登录/注册地址挂到内层而外层读不到；这里把属性提升到外壳再填入内容。
+      const fragment = document.createElement('div');
+      fragment.innerHTML = html;
+      const loadedRoot = fragment.querySelector('[data-auth-root]');
+      if (loadedRoot) {
+        Array.from(loadedRoot.attributes).forEach((attr) => target.setAttribute(attr.name, attr.value));
+        target.innerHTML = loadedRoot.innerHTML;
+      } else {
+        target.innerHTML = html;
+      }
       applyMode();
       showDialog();
     }).catch(() => {

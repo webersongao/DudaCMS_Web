@@ -15,12 +15,12 @@
     </div>
 
     <div class="dask-auth-dialog__body">
+        {if $sms_enabled}
         <div class="dask-auth-dialog__subtabs" data-auth-login-types>
             <button type="button" class="dask-auth-dialog__subtab is-active" data-auth-login-type="password">{:L('密码登录')}</button>
-            {if $sms_enabled}
             <button type="button" class="dask-auth-dialog__subtab" data-auth-login-type="mobile">{:L('手机登录')}</button>
-            {/if}
         </div>
+        {/if}
 
         <p class="dask-auth-dialog__error" data-auth-error role="alert" aria-live="polite" hidden></p>
 
@@ -123,7 +123,8 @@
     <div class="dask-auth-dialog__foot">
         <span>{:L('登录后继续当前操作')}</span>
         {if $register_open}
-        <button type="button" class="dask-auth-dialog__link" data-auth-switch-register>{:L('没有账号')}？{:L('去注册')}</button>
+        <button type="button" class="dask-auth-dialog__link" data-auth-switch-register data-auth-foot-mode="login">{:L('没有账号')}？{:L('去注册')}</button>
+        <button type="button" class="dask-auth-dialog__link" data-auth-switch-login data-auth-foot-mode="register" hidden>{:L('已有账号')}？{:L('请登录')}</button>
         {/if}
     </div>
 

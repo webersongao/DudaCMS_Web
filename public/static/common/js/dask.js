@@ -1,4 +1,19 @@
 /* Dask 前台主逻辑。结尾把 DaskUtil 合并进 Dask.util。 */
+var DASK_AUTH_PENDING_KEY = 'dask.authDialog.pendingAction';
+function daskRememberPendingAuthAction() {
+    if (!window.sessionStorage) return;
+    var el = document.querySelector('[data-action].is-active');
+    if (!el) return;
+    var action = el.getAttribute('data-action');
+    if (!action || action === 'user-login' || action === 'user-register') return;
+    var data = { action: action };
+    ['type', 'id', 'name', 'dialog', 'url', 'article-id', 'column-id', 'form', 'text'].forEach(function (key) {
+        var value = el.getAttribute('data-' + key);
+        if (value !== null) data[key] = value;
+    });
+    try { window.sessionStorage.setItem(DASK_AUTH_PENDING_KEY, JSON.stringify(data)); } catch (error) { /* 隐私模式下忽略 */ }
+}
+
 var Dask = {
     config: {
         cacheUserData: [],
@@ -544,6 +559,7 @@ var Dask = {
          */
         /*登录：统一使用原生认证弹窗，失败时回退整页登录。*/
         login: function () {
+            daskRememberPendingAuthAction();
             if (window.DaskAuthDialog && typeof window.DaskAuthDialog.open === 'function') {
                 return window.DaskAuthDialog.open({ mode: 'login' });
             }

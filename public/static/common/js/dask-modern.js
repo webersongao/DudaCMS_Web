@@ -143,4 +143,24 @@
       .ajaxStart(() => document.body.classList.add('dask-ajax-loading'))
       .ajaxStop(() => document.body.classList.remove('dask-ajax-loading'));
   }
+
+  // 登录成功后刷新页面，再重放登录前被拦截的操作（赞同/关注/收藏等）。
+  const replayPendingAction = () => {
+    if (!window.sessionStorage) return;
+    let raw = null;
+    try {
+      raw = window.sessionStorage.getItem('dask.authDialog.pendingAction');
+      window.sessionStorage.removeItem('dask.authDialog.pendingAction');
+    } catch (error) { return; }
+    if (!raw) return;
+    let data;
+    try { data = JSON.parse(raw); } catch (error) { return; }
+    if (!data || !data.action) return;
+    const target = Array.from(document.querySelectorAll('[data-action="' + data.action + '"]')).find((node) =>
+      Object.keys(data).every((key) => key === 'action' || node.getAttribute('data-' + key) === data[key])
+    );
+    if (target) window.setTimeout(() => target.click(), 80);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', replayPendingAction);
+  else replayPendingAction();
 })();

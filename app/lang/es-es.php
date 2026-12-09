@@ -4,6 +4,7 @@ return [
     '手机号找回'=> 'Mobile phone number retrieval',
     '没有账号'=> 'No account',
     '去注册'=> 'To Registrarse',
+    '请登录'=> 'Inicia sesión',
     '请输入手机号'=> 'por favor enter your mobile number',
     '请输入新密码'=> 'por favor enter a new Contraseña',
     '请再次确认密码'=> 'por favor confirm the Contraseña again',
