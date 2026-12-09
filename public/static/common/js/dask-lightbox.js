@@ -19,8 +19,10 @@
       var href = a.getAttribute('href') || a.getAttribute('data-src') || a.src || '';
       var img = a.querySelector('img');
       var caption = a.getAttribute('data-caption') || a.getAttribute('title') || (img && img.alt) || '';
-      var w = parseInt(a.getAttribute('data-pswp-width') || (img && img.getAttribute('width')), 10);
-      var h = parseInt(a.getAttribute('data-pswp-height') || (img && img.getAttribute('height')), 10);
+      // 没有显式尺寸时 PhotoSwipe 会按视口大小铺满图片，设定的 padding 会失效；
+      // 缩略图已加载，用其自然尺寸兜底，保证按真实比例缩放并保留四周留白。
+      var w = parseInt(a.getAttribute('data-pswp-width') || (img && (img.getAttribute('width') || img.naturalWidth)), 10);
+      var h = parseInt(a.getAttribute('data-pswp-height') || (img && (img.getAttribute('height') || img.naturalHeight)), 10);
       var item = { src: href, alt: caption };
       if (w > 0 && h > 0) { item.width = w; item.height = h; }
       return item;

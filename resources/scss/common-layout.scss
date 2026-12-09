@@ -899,6 +899,14 @@ body .actions a.dask-ajax-against {
   color: var(--dask-blue-active) !important;
   border-radius: var(--dask-r-sm) !important;
 }
+/* 无 .btn 类的按钮式链接浏览器默认 padding 为 0，浅蓝背景会贴住文字；统一补左右内边距 */
+#wrapMain a.dask-ajax-agree:not(.btn),
+#wrapMain a.dask-ajax-against:not(.btn),
+#wrapMain a.gz:not(.btn),
+#wrapMain a.ygz:not(.btn) {
+  padding-left: 10px !important;
+  padding-right: 10px !important;
+}
 body a[data-action="user-focus"].btn-primary:hover,
 body a[data-action="user-agree"].btn-primary:hover,
 body a.dask-ajax-agree:hover,
