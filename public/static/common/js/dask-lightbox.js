@@ -57,7 +57,7 @@
       var pswp = new window.PhotoSwipe({
         dataSource: toItems(list),
         index: index,
-        bgOpacity: 0.9,
+        bgOpacity: 0.75,
         showHideAnimationType: 'fade',
         padding: { top: 40, bottom: 40, left: 20, right: 20 }
       });
