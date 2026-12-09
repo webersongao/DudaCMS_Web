@@ -2105,10 +2105,7 @@ html[data-theme="auto"][data-dark="1"] .dask-badge-group { background: rgba(49,1
   border-color: transparent !important;
   border-radius: 0 !important;
 }
-/* pjax tab 的下划线由 ::after 短横线承担，避免与整条 inset 线叠成两条 */
-.nav-tabs-block .nav-link.active {
-  box-shadow: inset 0 -2px 0 var(--dask-blue) !important;
-}
+/* 下划线统一由 ::after 短横线承担，避免与整条 inset 线叠成两条 */
 .dask-pjax-tabs .nav-link,
 .nav-tabs-block .nav-link { color: var(--dask-text-2) !important; font-size: 14px !important; }
 .dask-pjax-tabs .nav-link:hover,
