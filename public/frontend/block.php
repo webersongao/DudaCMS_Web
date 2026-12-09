@@ -13,6 +13,8 @@
     <base href="{$baseUrl}/">
     <link rel="icon" href="{:asset('brand/favicon.ico', false)}" type="image/x-icon">
     <meta name="referrer" content="never">
+    <!-- Turbo 默认先回放 URL 缓存快照，语言切换后会短暂显示旧语言页面；前台统一禁用快照缓存。 -->
+    <meta name="turbo-cache-control" content="no-cache">
     <title>{block name="meta_title"}{$_page_title|default=""}{/block}</title>
     <meta name="title" content="{$_page_title|default=''}" />
     <meta name="keywords" content="{block name='meta_keywords'}{$_page_keywords|default=''}{/block}">
